@@ -1,0 +1,302 @@
+/* Выезды в ЮАР — логика страницы. Без библиотек. */
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function store(key, val) {
+    try {
+      if (val === undefined) return window.sessionStorage.getItem(key);
+      window.sessionStorage.setItem(key, val);
+    } catch (e) { return null; }
+  }
+
+  /* ---------------- Топографические линии для загрузки ---------------- */
+  function hash(ix, iy, seed) { var s = Math.sin(ix * 127.1 + iy * 311.7 + seed * 74.7) * 43758.5453; return s - Math.floor(s); }
+  function smooth(t) { return t * t * (3 - 2 * t); }
+  function vnoise(x, y, seed) {
+    var ix = Math.floor(x), iy = Math.floor(y), fx = smooth(x - ix), fy = smooth(y - iy);
+    var a = hash(ix, iy, seed), b = hash(ix + 1, iy, seed), c = hash(ix, iy + 1, seed), d = hash(ix + 1, iy + 1, seed);
+    return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+  }
+  function fbm(x, y, seed) { return vnoise(x, y, seed) * 0.6 + vnoise(x * 2.1, y * 2.1, seed + 1) * 0.28 + vnoise(x * 4.3, y * 4.3, seed + 2) * 0.12; }
+  var SEG = { 1: [['L', 'B']], 2: [['B', 'R']], 3: [['L', 'R']], 4: [['T', 'R']], 5: [['L', 'T'], ['B', 'R']], 6: [['T', 'B']], 7: [['L', 'T']],
+    8: [['L', 'T']], 9: [['T', 'B']], 10: [['T', 'R'], ['L', 'B']], 11: [['T', 'R']], 12: [['L', 'R']], 13: [['B', 'R']], 14: [['L', 'B']] };
+  function drawTopo(ctx, w, h, opts) {
+    var step = 9, seed = opts.seed || 1, freq = 1 / (opts.scale || 300);
+    var cols = Math.ceil(w / step) + 1, rows = Math.ceil(h / step) + 1, f = new Float32Array(cols * rows), min = 1, max = 0, i, j;
+    for (j = 0; j < rows; j++) for (i = 0; i < cols; i++) { var v = fbm(i * step * freq, j * step * freq, seed); f[j * cols + i] = v; if (v < min) min = v; if (v > max) max = v; }
+    ctx.lineWidth = 1;
+    for (var k = 1; k < 16; k++) {
+      var L = min + (max - min) * (k / 16);
+      ctx.strokeStyle = 'rgba(' + opts.color + ',' + (k % 5 === 0 ? opts.alpha * 1.9 : opts.alpha) + ')';
+      ctx.beginPath();
+      for (j = 0; j < rows - 1; j++) for (i = 0; i < cols - 1; i++) {
+        var a = f[j * cols + i], b = f[j * cols + i + 1], c = f[(j + 1) * cols + i + 1], d = f[(j + 1) * cols + i];
+        var segs = SEG[(a > L ? 8 : 0) | (b > L ? 4 : 0) | (c > L ? 2 : 0) | (d > L ? 1 : 0)]; if (!segs) continue;
+        var x0 = i * step, y0 = j * step;
+        for (var s = 0; s < segs.length; s++) for (var e = 0; e < 2; e++) {
+          var edge = segs[s][e], px, py;
+          if (edge === 'T') { px = x0 + step * (L - a) / (b - a); py = y0; }
+          else if (edge === 'R') { px = x0 + step; py = y0 + step * (L - b) / (c - b); }
+          else if (edge === 'B') { px = x0 + step * (L - d) / (c - d); py = y0 + step; }
+          else { px = x0; py = y0 + step * (L - a) / (d - a); }
+          if (e === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+      }
+      ctx.stroke();
+    }
+  }
+  function sizeCanvas(cv) {
+    var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: r.width, h: r.height };
+  }
+
+  /* ---------------- Видео первого экрана ---------------- */
+  var hero = $('#hero'), video = $('#heroVideo'), audio = $('#heroAudio'), header = $('#header');
+  var small = window.matchMedia('(max-width: 800px)').matches;
+  (small ? [['assets/video/hero-720.mp4', 'video/mp4']]
+         : [['assets/video/hero-1080.webm', 'video/webm'], ['assets/video/hero-1080.mp4', 'video/mp4']]
+  ).forEach(function (src) { var el = document.createElement('source'); el.src = src[0]; el.type = src[1]; video.appendChild(el); });
+  video.load();
+
+  /* ---------------- Загрузка ---------------- */
+  var loader = $('#loader'), countEl = $('#loaderCount'), road = $('#loaderRoad');
+  var roadLen = road.getTotalLength();
+  road.style.strokeDasharray = roadLen; road.style.strokeDashoffset = roadLen;
+  // где на дороге стоит каждый сектор: точка появляется, когда линия до неё дошла
+  var sectors = $$('#loader .sector').map(function (g) {
+    var x = +g.dataset.x, y = +g.dataset.y, best = 0, bestD = Infinity;
+    for (var k = 0; k <= 400; k++) {
+      var l = roadLen * k / 400, pt = road.getPointAtLength(l), d = (pt.x - x) * (pt.x - x) + (pt.y - y) * (pt.y - y);
+      if (d < bestD) { bestD = d; best = l; }
+    }
+    return { el: g, at: best / roadLen * 100 };
+  });
+  var notes = [
+    'Rocklands — один из главных боулдеринговых районов мира.',
+    'В июне–августе в ЮАР зима: днём на солнце тепло, ночью холодно.',
+    'Ночью в Седерберге хорошо видно Млечный путь.',
+    'Песчаник после дождя мокрый и хрупкий — в такие дни не лазаем.'
+  ];
+  var noteEl = $('#loaderNote'), noteI = 0;
+  var noteTimer = setInterval(function () {
+    noteEl.style.opacity = 0;
+    setTimeout(function () { noteI = (noteI + 1) % notes.length; noteEl.textContent = notes[noteI]; noteEl.style.opacity = ''; }, 380);
+  }, 1700);
+
+  var lc = $('#loaderCanvas'), lcs;
+  function paintPaper() {
+    lcs = sizeCanvas(lc);
+    lcs.ctx.globalCompositeOperation = 'source-over';
+    lcs.ctx.fillStyle = '#eef0eb'; lcs.ctx.fillRect(0, 0, lcs.w, lcs.h);
+    drawTopo(lcs.ctx, lcs.w, lcs.h, { seed: 11, color: '23,26,22', alpha: 0.06, scale: 320 });
+  }
+  paintPaper();
+
+  var parts = { fonts: 0, poster: 0, video: 0 };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { parts.fonts = 1; }); else parts.fonts = 1;
+  var poster = new Image(); poster.onload = poster.onerror = function () { parts.poster = 1; }; poster.src = 'assets/video/hero-poster.webp';
+  if (video.readyState >= 2) parts.video = 1;
+  video.addEventListener('loadeddata', function () { parts.video = 1; });
+  video.addEventListener('error', function () { parts.video = 1; }, true);
+
+  var seen = store('introSeen') === '1';
+  var minDur = reduceMotion ? 300 : (seen ? 1100 : 2800), maxDur = 8000;
+  var t0 = performance.now(), shown = 0, loaderDone = false;
+  function loaderTick(now) {
+    var el = now - t0, ready = parts.fonts * 0.2 + parts.poster * 0.3 + parts.video * 0.5;
+    if (el > maxDur) ready = 1;
+    var target = Math.min(el / minDur, 1) * 100 * (ready >= 1 ? 1 : Math.min(0.95, 0.15 + ready));
+    shown += (target - shown) * 0.12;
+    if (target >= 100 && shown > 99.4) shown = 100;
+    var p = Math.floor(shown);
+    countEl.textContent = p;
+    road.style.strokeDashoffset = roadLen * (1 - shown / 100);
+    sectors.forEach(function (sct) { if (shown >= sct.at) sct.el.classList.add('is-on'); });
+    if (p >= 100) {
+      setTimeout(revealSite, reduceMotion ? 0 : 450);
+      return;
+    }
+    requestAnimationFrame(loaderTick);
+  }
+  // загрузку с картой показываем один раз: при перезагрузке страницы её нет
+  if (seen) { clearInterval(noteTimer); loaderDone = true; finishLoader(); }
+  else requestAnimationFrame(loaderTick);
+
+  function revealSite() {
+    if (loaderDone) return; loaderDone = true;
+    clearInterval(noteTimer); store('introSeen', '1');
+    loader.classList.add('is-done');
+    if (reduceMotion) { finishLoader(); return; }
+    var ctx = lcs.ctx, w = lcs.w, h = lcs.h, cell = Math.max(160, Math.min(w, h) / 3.5), blobs = [];
+    for (var y = -cell / 2; y < h + cell; y += cell) for (var x = -cell / 2; x < w + cell; x += cell) {
+      var pts = []; for (var k = 0; k < 22; k++) pts.push(0.72 + Math.random() * 0.5);
+      blobs.push({ x: x + (Math.random() - 0.5) * cell * 0.8, y: y + (Math.random() - 0.5) * cell * 0.8, r: cell * (0.95 + Math.random() * 0.35), d: Math.random() * 0.55, pts: pts, rot: Math.random() * 6 });
+    }
+    var start = null, dur = 1500;
+    setTimeout(function () {
+      requestAnimationFrame(function burn(now) {
+        if (!start) start = now;
+        var t = (now - start) / dur;
+        ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000';
+        blobs.forEach(function (b) {
+          var tt = Math.max(0, Math.min(1, (t - b.d) / 0.45)); if (!tt) return;
+          var r = b.r * (1 - Math.pow(1 - tt, 3));
+          ctx.beginPath();
+          for (var k = 0; k <= b.pts.length; k++) {
+            var ang = b.rot + (k / b.pts.length) * Math.PI * 2, rr = r * b.pts[k % b.pts.length];
+            var px = b.x + Math.cos(ang) * rr, py = b.y + Math.sin(ang) * rr;
+            if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.fill();
+        });
+        if (t < 1.05) requestAnimationFrame(burn); else finishLoader();
+      });
+    }, 500);
+  }
+  function finishLoader() { loader.remove(); document.body.classList.remove('is-locked'); }
+
+  /* ---------------- «Поехали»: проезд по дороге ---------------- */
+  var driving = false, driveDone = false, driveTimer;
+  function fadeAudio(to, ms, cb) {
+    var from = audio.volume, s = performance.now();
+    (function f(now) { var t = Math.min(1, (now - s) / ms); audio.volume = from + (to - from) * t; if (t < 1) requestAnimationFrame(f); else if (cb) cb(); })(s);
+  }
+  function startDrive(withSound) {
+    if (driving || driveDone) return;
+    driving = true;
+    hero.classList.add('is-driving'); document.body.classList.add('is-driving');
+    try { video.currentTime = 0; } catch (e) {}
+    video.playbackRate = 1.15;
+    var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+    if (withSound) { audio.volume = 0; var ap = audio.play(); if (ap && ap.catch) ap.catch(function () {}); fadeAudio(0.7, 1500); }
+    driveTimer = setTimeout(function () { finishDrive(true); }, reduceMotion ? 0 : 6500);
+  }
+  function finishDrive(scroll) {
+    if (driveDone) return; driveDone = true; driving = false;
+    clearTimeout(driveTimer);
+    hero.classList.remove('is-driving'); hero.classList.add('is-done'); document.body.classList.remove('is-driving');
+    if (scroll) $('#why').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (!audio.paused) setTimeout(function () { fadeAudio(0, 2500, function () { audio.pause(); }); }, 1500);
+  }
+  $('#goSound').addEventListener('click', function () { startDrive(true); });
+  $('#goMute').addEventListener('click', function () { startDrive(false); });
+  $('#skip').addEventListener('click', function () { finishDrive(true); });
+  video.addEventListener('ended', function () { video.pause(); });
+
+  /* ---------------- Шапка и меню ---------------- */
+  function onScroll() {
+    header.classList.toggle('is-solid', window.scrollY > hero.offsetHeight - 80);
+    if (driving && window.scrollY > hero.offsetHeight * 0.3) finishDrive(false);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  var burger = $('#burger');
+  burger.addEventListener('click', function () {
+    var open = header.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  $$('#menu a').forEach(function (a) { a.addEventListener('click', function () { header.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); }); });
+
+  /* ---------------- Маршрут поверх фото прорисовывается, когда виден ---------------- */
+  var roadBlock = $('#road');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { threshold: 0.35 });
+    io.observe(roadBlock);
+    io.observe($('#trail'));
+  } else { roadBlock.classList.add('in'); $('#trail').classList.add('in'); }
+
+  /* ---------------- Видео в блоках: грузим и играем, только когда видно ---------------- */
+  var clips = $$('video.autoplay');
+  if ('IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting) {
+          if (!v.src && v.dataset.src) v.src = v.dataset.src;
+          if (!reduceMotion) { var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); }
+        } else if (!v.paused) v.pause();
+      });
+    }, { threshold: 0.25 });
+    clips.forEach(function (v) { vio.observe(v); });
+  } else { clips.forEach(function (v) { v.src = v.dataset.src; }); }
+
+  /* ---------------- Слайдер «Ради чего всё это» ---------------- */
+  (function () {
+    var root = $('#evenings'); if (!root) return;
+    var slides = $$('.ws', root), tabs = $$('.wt', root), i = 0, timer = null, DUR = 7000, visible = false, hover = false;
+    root.style.setProperty('--ws-dur', DUR + 'ms');
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { var on = k === i; s.classList.toggle('is-active', on); if (on) s.removeAttribute('hidden'); else s.setAttribute('hidden', ''); });
+      tabs.forEach(function (t, k) {
+        t.classList.toggle('is-done', k < i);
+        t.classList.remove('is-active'); t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+      });
+      void tabs[i].offsetWidth; tabs[i].classList.add('is-active'); // перезапуск полоски прогресса
+      schedule();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (reduceMotion || !visible || hover) { root.classList.add('is-paused'); return; }
+      root.classList.remove('is-paused');
+      timer = setTimeout(function () { show(i + 1); }, DUR);
+    }
+    tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); });
+    $('#wsPrev').addEventListener('click', function () { show(i - 1); });
+    $('#wsNext').addEventListener('click', function () { show(i + 1); });
+    root.addEventListener('mouseenter', function () { hover = true; schedule(); });
+    root.addEventListener('mouseleave', function () { hover = false; show(i); });
+    root.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) show(i); else schedule(); }, { threshold: 0.4 }).observe(root);
+    } else { visible = true; show(0); }
+  })();
+
+  /* ---------------- Всплывающие окна ---------------- */
+  function openModal(name) {
+    var d = document.getElementById('modal-' + name);
+    if (!d) return;
+    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+  }
+  function closeModal(d) { if (d.open) { if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); } }
+  $$('[data-open]').forEach(function (b) { b.addEventListener('click', function () { openModal(b.dataset.open); }); });
+  $$('dialog.modal').forEach(function (d) {
+    d.addEventListener('click', function (e) { if (e.target === d) closeModal(d); });
+    $$('[data-close]', d).forEach(function (c) { c.addEventListener('click', function () { closeModal(d); }); });
+  });
+  $('#askForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, msg = $('#askMsg');
+    if (!f.elements.contact.value.trim() || !f.elements.question.value.trim()) { msg.textContent = 'Напиши, пожалуйста, контакт и вопрос.'; return; }
+    // TODO: отправка вопроса вместе с заявками (Telegram-бот)
+    msg.textContent = 'Форма пока в тестовом режиме: вопрос никуда не отправился.';
+  });
+
+  /* ---------------- Форма ---------------- */
+  $$('[data-trip]').forEach(function (a) { a.addEventListener('click', function () { $('#tripSelect').value = a.dataset.trip; }); });
+  $('#leadForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, msg = $('#formMsg');
+    if (!f.elements.name.value.trim() || !f.elements.contact.value.trim()) { msg.textContent = 'Напиши, пожалуйста, имя и Telegram или телефон.'; return; }
+    // TODO: подключить отправку заявки (Telegram-бот), когда будет готов хостинг
+    msg.textContent = 'Форма пока в тестовом режиме: заявка никуда не отправилась.';
+  });
+
+  /* ---------------- Ресайз ---------------- */
+  var lastW = window.innerWidth, rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; if (!loaderDone && document.body.contains(lc)) paintPaper(); }, 200);
+  });
+})();

@@ -1,0 +1,11 @@
+# Рабочие материалы — не для публикации
+refs/
+_v1/
+_v2/
+design-plan.md
+structure.md
+
+# Системное
+.DS_Store
+Thumbs.db
+desktop.ini
