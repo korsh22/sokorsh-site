@@ -144,7 +144,6 @@
   video.addEventListener('loadeddata', function () { parts.video = 1; });
   video.addEventListener('error', function () { parts.video = 1; }, true);
 
-  var seen = store('introSeen') === '1';
   var minDur = reduceMotion ? 300 : 3200, maxDur = 9000;
   var t0 = performance.now(), shown = 0, loaderDone = false;
   function loaderTick(now) {
@@ -165,13 +164,11 @@
     loader.classList.add('is-tag');
     setTimeout(revealSite, reduceMotion ? 0 : 1900);
   }
-  // загрузку показываем один раз за визит: при перезагрузке страницы её нет
-  if (seen) { clearInterval(noteTimer); loaderDone = true; finishLoader(); }
-  else requestAnimationFrame(loaderTick);
+  // загрузка показывается при каждом открытии сайта
+  requestAnimationFrame(loaderTick);
 
   function revealSite() {
     if (loaderDone) return; loaderDone = true;
-    store('introSeen', '1');
     loader.classList.add('is-done');
     if (reduceMotion) { finishLoader(); return; }
     setTimeout(function () { blobAnim(lcs.ctx, lcs.w, lcs.h, 'burn', 1500, finishLoader); }, 450);
