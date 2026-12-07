@@ -222,7 +222,8 @@ body.is-driving .header { transform: translateY(-110%); }
 @media (max-width: 720px) { .why { grid-template-columns: minmax(0, 1fr); } }
 
 /* ============ Обо мне ============ */
-.about__row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 120px); margin-top: clamp(40px, 5vw, 72px); align-items: end; }
+.about__lead .about__photo { margin: clamp(24px, 3vw, 40px) 0 0; }
+.about__stats { margin-top: clamp(40px, 5vw, 64px); }
 .about__photo { width: min(320px, 100%); aspect-ratio: 4 / 5; border-radius: var(--r-md); overflow: hidden; }
 .about__photo img { width: 100%; height: 100%; object-fit: cover; }
 .stats { display: flex; gap: clamp(28px, 5vw, 72px); flex-wrap: wrap; }
@@ -542,7 +543,7 @@ body.is-driving .header { transform: translateY(-110%); }
 }
 @media (max-width: 720px) {
   body { font-size: 16px; }
-  .split, .about__row, .days__head { grid-template-columns: minmax(0, 1fr); }
+  .split, .days__head { grid-template-columns: minmax(0, 1fr); }
   .trips__grid { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
   .trips__grid > .trip:nth-child(even) { transform: none; }
   .trip { aspect-ratio: 4 / 5; }
