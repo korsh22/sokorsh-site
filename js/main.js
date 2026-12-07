@@ -63,19 +63,59 @@
   ).forEach(function (src) { var el = document.createElement('source'); el.src = src[0]; el.type = src[1]; video.appendChild(el); });
   video.load();
 
-  /* ---------------- Загрузка ---------------- */
-  var loader = $('#loader'), countEl = $('#loaderCount'), road = $('#loaderRoad');
+  /* ---------------- Пятна: экран «прожигается» неровными кляксами ---------------- */
+  function makeBlobs(w, h) {
+    var cell = Math.max(160, Math.min(w, h) / 3.5), blobs = [];
+    for (var y = -cell / 2; y < h + cell; y += cell) for (var x = -cell / 2; x < w + cell; x += cell) {
+      var pts = []; for (var k = 0; k < 22; k++) pts.push(0.72 + Math.random() * 0.5);
+      blobs.push({ x: x + (Math.random() - 0.5) * cell * 0.8, y: y + (Math.random() - 0.5) * cell * 0.8, r: cell * (0.95 + Math.random() * 0.35), d: Math.random() * 0.55, pts: pts, rot: Math.random() * 6 });
+    }
+    return blobs;
+  }
+  function drawBlobs(ctx, blobs, t) {
+    ctx.beginPath();
+    blobs.forEach(function (b) {
+      var tt = Math.max(0, Math.min(1, (t - b.d) / 0.45)); if (!tt) return;
+      var r = b.r * (1 - Math.pow(1 - tt, 3));
+      for (var k = 0; k <= b.pts.length; k++) {
+        var ang = b.rot + (k / b.pts.length) * Math.PI * 2, rr = r * b.pts[k % b.pts.length];
+        var px = b.x + Math.cos(ang) * rr, py = b.y + Math.sin(ang) * rr;
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+    });
+    ctx.fill();
+  }
+  // burn: стираем бумагу пятнами (видно, что под ней); cover: закрываем экран бумагой пятнами
+  function blobAnim(ctx, w, h, mode, dur, done) {
+    var blobs = makeBlobs(w, h), start = null;
+    requestAnimationFrame(function step(now) {
+      if (!start) start = now;
+      var t = (now - start) / dur;
+      if (mode === 'burn') { ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000'; }
+      else { ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = paperFill(ctx, w, h); }
+      drawBlobs(ctx, blobs, t);
+      if (t < 1.05) requestAnimationFrame(step); else done();
+    });
+  }
+  function paperFill(ctx, w, h) {
+    if (ctx._paper) return ctx._paper;
+    var paperPattern;
+    var off = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1);
+    off.width = Math.round(w * dpr); off.height = Math.round(h * dpr);
+    var c = off.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = '#f5f6f2'; c.fillRect(0, 0, w, h);
+    drawTopo(c, w, h, { seed: 11, color: '23,26,22', alpha: 0.06, scale: 320 });
+    paperPattern = ctx.createPattern(off, 'no-repeat');
+    if (paperPattern && paperPattern.setTransform && window.DOMMatrix) paperPattern.setTransform(new DOMMatrix().scale(1 / dpr));
+    ctx._paper = paperPattern || '#f5f6f2';
+    return ctx._paper;
+  }
+
+  /* ---------------- Загрузка: счётчик 0→100, линия дороги, слоган ---------------- */
+  var loader = $('#loader'), countEl = $('#loaderCount'), road = $('#loaderRoad'), trail = $('#loaderTrail');
   var roadLen = road.getTotalLength();
   road.style.strokeDasharray = roadLen; road.style.strokeDashoffset = roadLen;
-  // где на дороге стоит каждый сектор: точка появляется, когда линия до неё дошла
-  var sectors = $$('#loader .sector').map(function (g) {
-    var x = +g.dataset.x, y = +g.dataset.y, best = 0, bestD = Infinity;
-    for (var k = 0; k <= 400; k++) {
-      var l = roadLen * k / 400, pt = road.getPointAtLength(l), d = (pt.x - x) * (pt.x - x) + (pt.y - y) * (pt.y - y);
-      if (d < bestD) { bestD = d; best = l; }
-    }
-    return { el: g, at: best / roadLen * 100 };
-  });
   var notes = [
     'Rocklands — один из главных боулдеринговых районов мира.',
     'В июне–августе в ЮАР зима: днём на солнце тепло, ночью холодно.',
@@ -86,13 +126,13 @@
   var noteTimer = setInterval(function () {
     noteEl.style.opacity = 0;
     setTimeout(function () { noteI = (noteI + 1) % notes.length; noteEl.textContent = notes[noteI]; noteEl.style.opacity = ''; }, 380);
-  }, 1700);
+  }, 2600);
 
   var lc = $('#loaderCanvas'), lcs;
   function paintPaper() {
     lcs = sizeCanvas(lc);
     lcs.ctx.globalCompositeOperation = 'source-over';
-    lcs.ctx.fillStyle = '#eef0eb'; lcs.ctx.fillRect(0, 0, lcs.w, lcs.h);
+    lcs.ctx.fillStyle = '#f5f6f2'; lcs.ctx.fillRect(0, 0, lcs.w, lcs.h);
     drawTopo(lcs.ctx, lcs.w, lcs.h, { seed: 11, color: '23,26,22', alpha: 0.06, scale: 320 });
   }
   paintPaper();
@@ -105,60 +145,61 @@
   video.addEventListener('error', function () { parts.video = 1; }, true);
 
   var seen = store('introSeen') === '1';
-  var minDur = reduceMotion ? 300 : (seen ? 1100 : 2800), maxDur = 8000;
+  var minDur = reduceMotion ? 300 : 3200, maxDur = 9000;
   var t0 = performance.now(), shown = 0, loaderDone = false;
   function loaderTick(now) {
     var el = now - t0, ready = parts.fonts * 0.2 + parts.poster * 0.3 + parts.video * 0.5;
     if (el > maxDur) ready = 1;
     var target = Math.min(el / minDur, 1) * 100 * (ready >= 1 ? 1 : Math.min(0.95, 0.15 + ready));
-    shown += (target - shown) * 0.12;
+    shown += (target - shown) * 0.1;
     if (target >= 100 && shown > 99.4) shown = 100;
     var p = Math.floor(shown);
     countEl.textContent = p;
     road.style.strokeDashoffset = roadLen * (1 - shown / 100);
-    sectors.forEach(function (sct) { if (shown >= sct.at) sct.el.classList.add('is-on'); });
-    if (p >= 100) {
-      setTimeout(revealSite, reduceMotion ? 0 : 450);
-      return;
-    }
+    if (p >= 100) { trail.classList.add('is-end'); setTimeout(showTag, reduceMotion ? 0 : 300); return; }
     requestAnimationFrame(loaderTick);
   }
-  // загрузку с картой показываем один раз: при перезагрузке страницы её нет
+  // при 100 счётчик превращается в слоган, потом бумага «прожигается» и открывается первый экран
+  function showTag() {
+    clearInterval(noteTimer);
+    loader.classList.add('is-tag');
+    setTimeout(revealSite, reduceMotion ? 0 : 1900);
+  }
+  // загрузку показываем один раз за визит: при перезагрузке страницы её нет
   if (seen) { clearInterval(noteTimer); loaderDone = true; finishLoader(); }
   else requestAnimationFrame(loaderTick);
 
   function revealSite() {
     if (loaderDone) return; loaderDone = true;
-    clearInterval(noteTimer); store('introSeen', '1');
+    store('introSeen', '1');
     loader.classList.add('is-done');
     if (reduceMotion) { finishLoader(); return; }
-    var ctx = lcs.ctx, w = lcs.w, h = lcs.h, cell = Math.max(160, Math.min(w, h) / 3.5), blobs = [];
-    for (var y = -cell / 2; y < h + cell; y += cell) for (var x = -cell / 2; x < w + cell; x += cell) {
-      var pts = []; for (var k = 0; k < 22; k++) pts.push(0.72 + Math.random() * 0.5);
-      blobs.push({ x: x + (Math.random() - 0.5) * cell * 0.8, y: y + (Math.random() - 0.5) * cell * 0.8, r: cell * (0.95 + Math.random() * 0.35), d: Math.random() * 0.55, pts: pts, rot: Math.random() * 6 });
-    }
-    var start = null, dur = 1500;
-    setTimeout(function () {
-      requestAnimationFrame(function burn(now) {
-        if (!start) start = now;
-        var t = (now - start) / dur;
-        ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000';
-        blobs.forEach(function (b) {
-          var tt = Math.max(0, Math.min(1, (t - b.d) / 0.45)); if (!tt) return;
-          var r = b.r * (1 - Math.pow(1 - tt, 3));
-          ctx.beginPath();
-          for (var k = 0; k <= b.pts.length; k++) {
-            var ang = b.rot + (k / b.pts.length) * Math.PI * 2, rr = r * b.pts[k % b.pts.length];
-            var px = b.x + Math.cos(ang) * rr, py = b.y + Math.sin(ang) * rr;
-            if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-          }
-          ctx.fill();
-        });
-        if (t < 1.05) requestAnimationFrame(burn); else finishLoader();
-      });
-    }, 500);
+    setTimeout(function () { blobAnim(lcs.ctx, lcs.w, lcs.h, 'burn', 1500, finishLoader); }, 450);
+    setTimeout(function () { hero.classList.add('is-in'); }, 700);
   }
-  function finishLoader() { loader.remove(); document.body.classList.remove('is-locked'); }
+  function finishLoader() { loader.remove(); document.body.classList.remove('is-locked'); hero.classList.add('is-in'); }
+
+  /* ---------------- Первый экран реагирует на мышь ---------------- */
+  var heroRoute = $('#heroRoute'), hrLen = heroRoute.getTotalLength();
+  heroRoute.style.strokeDasharray = hrLen; heroRoute.style.strokeDashoffset = hrLen;
+  if (!reduceMotion) heroRoute.style.transition = 'stroke-dashoffset 3.2s cubic-bezier(.5, 0, .2, 1) .3s';
+  var hrObs = new MutationObserver(function () { if (hero.classList.contains('is-in')) { heroRoute.style.strokeDashoffset = 0; hrObs.disconnect(); } });
+  hrObs.observe(hero, { attributes: true, attributeFilter: ['class'] });
+  if (hero.classList.contains('is-in')) heroRoute.style.strokeDashoffset = 0;
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(follow);
+    });
+    hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(follow); });
+    function follow() {
+      mx += (tx - mx) * 0.08; my += (ty - my) * 0.08;
+      hero.style.setProperty('--mx', mx.toFixed(4)); hero.style.setProperty('--my', my.toFixed(4));
+      raf = (Math.abs(tx - mx) > 0.001 || Math.abs(ty - my) > 0.001) ? requestAnimationFrame(follow) : 0;
+    }
+  }
 
   /* ---------------- «Поехали»: проезд по дороге ---------------- */
   var driving = false, driveDone = false, driveTimer;
@@ -180,8 +221,20 @@
     if (driveDone) return; driveDone = true; driving = false;
     clearTimeout(driveTimer);
     hero.classList.remove('is-driving'); hero.classList.add('is-done'); document.body.classList.remove('is-driving');
-    if (scroll) $('#why').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (scroll) goMain();
     if (!audio.paused) setTimeout(function () { fadeAudio(0, 2500, function () { audio.pause(); }); }, 1500);
+  }
+  // переезд в основной экран: бумага закрывает видео пятнами, под ней уже следующий блок
+  function goMain() {
+    var target = $('#why');
+    if (reduceMotion) { target.scrollIntoView(); return; }
+    var cv = document.createElement('canvas');
+    cv.className = 'wipe'; document.body.appendChild(cv);
+    var c = sizeCanvas(cv);
+    blobAnim(c.ctx, c.w, c.h, 'cover', 1100, function () {
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+      setTimeout(function () { blobAnim(c.ctx, c.w, c.h, 'burn', 1300, function () { cv.remove(); }); }, 150);
+    });
   }
   $('#goSound').addEventListener('click', function () { startDrive(true); });
   $('#goMute').addEventListener('click', function () { startDrive(false); });
@@ -292,6 +345,17 @@
     // TODO: подключить отправку заявки (Telegram-бот), когда будет готов хостинг
     msg.textContent = 'Форма пока в тестовом режиме: заявка никуда не отправилась.';
   });
+
+  /* ---------------- Маркер в заголовках ---------------- */
+  var marks = document.querySelectorAll('.mk');
+  if ('IntersectionObserver' in window) {
+    var mio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-on'); mio.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -15% 0px' });
+    marks.forEach(function (m) { mio.observe(m); });
+  } else {
+    marks.forEach(function (m) { m.classList.add('is-on'); });
+  }
 
   /* ---------------- Ресайз ---------------- */
   var lastW = window.innerWidth, rt;

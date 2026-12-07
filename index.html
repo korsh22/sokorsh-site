@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SoKorsh — выезды в ЮАР, лето 2027</title>
   <meta name="description" content="Выезды в ЮАР летом 2027: боулдеринг в Rocklands с тренером и поездка по Кейптауну и окрестностям. Жильё, транспорт и программу организую я.">
-  <meta name="theme-color" content="#eef0eb">
+  <meta name="theme-color" content="#f5f6f2">
   <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/video/hero-poster.webp" as="image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23e2561e%22/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=20261122e">
+  <link rel="stylesheet" href="css/style.css?v=20261207h">
   <script>try { if (sessionStorage.getItem('introSeen') === '1') document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
 </head>
 <body class="is-locked">
@@ -17,23 +17,21 @@
 <!-- ===================== Загрузка ===================== -->
 <div class="loader" id="loader" aria-hidden="true">
   <canvas class="loader__canvas" id="loaderCanvas"></canvas>
-  <svg class="loader__route" viewBox="0 250 1932 1360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <path class="road" id="loaderRoad" d="M-900 1380 C -600 1372, -300 1376, 0 1373 C 120 1370, 180 1410, 260 1400 S 470 1375, 530 1392 S 680 1460, 720 1500 S 790 1565, 830 1555 L 842 1470 C 842 1420, 790 1390, 800 1365 S 870 1345, 860 1310 S 815 1255, 850 1240 S 930 1265, 965 1250 S 1000 1180, 1015 1100 S 1050 920, 1075 880 S 1140 830, 1145 790 S 1135 700, 1180 685 S 1225 680, 1218 640 S 1200 520, 1240 460 S 1320 360, 1360 320 S 1420 310, 1480 330 S 1600 420, 1680 455 S 1830 380, 1928 285 S 2400 40, 2900 0"/>
-    <g class="sector" data-x="525" data-y="1482"><circle cx="525" cy="1482" r="17"/><text x="525" y="1550" text-anchor="middle">Roadcrew / Roadside</text></g>
-    <g class="sector" data-x="922" data-y="957"><circle cx="922" cy="957" r="17"/><text x="886" y="969" text-anchor="end">Arch Valley</text></g>
-    <g class="sector" data-x="1116" data-y="994"><circle cx="1116" cy="994" r="17"/><text x="1056" y="1058">De Pakhuys</text></g>
-    <g class="sector" data-x="1195" data-y="909"><circle cx="1195" cy="909" r="17"/><text x="1158" y="866">The Plateau</text></g>
-    <g class="sector" data-x="867" data-y="831"><circle cx="867" cy="831" r="17"/><text x="808" y="792" text-anchor="middle">8 Day Rain</text></g>
-    <g class="sector sector--end" data-x="1380" data-y="318"><circle cx="1380" cy="318" r="19"/><text x="1335" y="330" text-anchor="end">Traveller's Rest</text></g>
-  </svg>
-  <div class="loader__ui">
+  <div class="loader__center">
     <div class="loader__count" id="loaderCount">0</div>
-    <div class="loader__label">дорога по Rocklands</div>
+    <div class="loader__label">Загружаем <em>твоё</em> путешествие</div>
+    <div class="loader__tag"><b>100%</b><em>отпуска</em><b>0</b><em>забот</em></div>
+    <svg class="loader__trail" id="loaderTrail" viewBox="0 0 300 90" aria-hidden="true">
+      <path id="loaderRoad" d="M12 78 C 34 77, 52 70, 74 73 S 110 70, 128 62 S 160 66, 178 54 S 208 52, 222 40 S 248 36, 262 24 S 280 16, 288 12"/>
+      <circle class="dot-a" cx="12" cy="78" r="5"/>
+      <circle class="dot-b" cx="288" cy="12" r="5"/>
+    </svg>
   </div>
   <div class="loader__note">
-    <b>из моих заметок</b>
+    <b>Кстати</b>
     <p id="loaderNote">Rocklands — один из главных боулдеринговых районов мира.</p>
   </div>
+  <div class="loader__corner">Rocklands, Седерберг<br>Южная Африка</div>
 </div>
 
 <!-- ===================== Шапка ===================== -->
@@ -44,7 +42,7 @@
       <a href="#about">Обо мне</a>
       <a href="#days">Как проходят дни</a>
     </nav>
-    <a class="logo" href="#top" aria-label="SoKorsh — наверх"><span class="so">So</span>Korsh</a>
+    <a class="logo" href="#top" aria-label="SoKorsh — наверх"><span class="so">So</span><span class="swap" aria-hidden="true"><span class="swap__w"><i style="--i:0">K</i><i style="--i:1">o</i><i style="--i:2">r</i><i style="--i:3">s</i><i style="--i:4">h</i></span><span class="swap__w swap__w--b"><i style="--i:0">C</i><i style="--i:1">l</i><i style="--i:2">i</i><i style="--i:3">m</i><i style="--i:4">b</i></span></span></a>
     <nav class="header__right" aria-label="Ещё разделы">
       <a href="#faq">Вопросы</a>
       <a href="#apply">Записаться</a>
@@ -66,15 +64,17 @@
 <section class="hero" id="hero" aria-label="Путешествие в ЮАР, лето 2027">
   <div class="hero__media"><video id="heroVideo" muted playsinline preload="auto" poster="assets/video/hero-poster.webp" aria-hidden="true"></video></div>
   <div class="hero__shade"></div>
-  <div class="hero__content">
-    <h1 class="hero__title">Путешествие в ЮАР</h1>
-    <p class="hero__sub">Боулдеринг в Rocklands, поездки к океану, нереальное звёздное небо, вкусная еда и маленькая компания единомышленников, которая быстро становится тебе очень родной.</p>
+  <svg class="hero__route" viewBox="0 250 1932 1360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="heroRoute" d="M-900 1380 C -600 1372, -300 1376, 0 1373 C 120 1370, 180 1410, 260 1400 S 470 1375, 530 1392 S 680 1460, 720 1500 S 790 1565, 830 1555 L 842 1470 C 842 1420, 790 1390, 800 1365 S 870 1345, 860 1310 S 815 1255, 850 1240 S 930 1265, 965 1250 S 1000 1180, 1015 1100 S 1050 920, 1075 880 S 1140 830, 1145 790 S 1135 700, 1180 685 S 1225 680, 1218 640 S 1200 520, 1240 460 S 1320 360, 1360 320 S 1420 310, 1480 330 S 1600 420, 1680 455 S 1830 380, 1928 285 S 2400 40, 2900 0"/></svg>
+  <div class="hero__content" id="heroContent">
+    <h1 class="hero__title"><span class="hero__kicker">Путешествие в</span><span class="hero__row"><span class="hero__side">июнь</span><span class="hero__big">ЮАР</span><span class="hero__side">август</span></span></h1>
+    <p class="hero__tag"><b>100%</b> <em>отпуска</em> <b>0</b> <em>забот</em></p>
     <p class="hero__sub hero__sub--strong">Всё уже организовано за тебя: тебе нужно только приехать и наслаждаться самым лучшим отпуском в твоей жизни!</p>
     <div class="hero__actions">
       <button class="go" id="goSound" type="button"><span class="go__label">Поехали</span><span class="go__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <button class="link" id="goMute" type="button">поехать без звука</button>
     </div>
   </div>
+  <p class="hero__corner">Боулдеринг в Rocklands, поездки к океану, нереальное звёздное небо, вкусная еда и маленькая компания единомышленников, которая быстро становится тебе очень родной.</p>
   <button class="link hero__skip" id="skip" type="button">пропустить</button>
 </section>
 
@@ -93,7 +93,7 @@
 <section class="section" id="about">
   <div class="wrap">
     <div class="split">
-      <h2 class="h-xl">Обо мне</h2>
+      <h2 class="h-xl">Обо <mark class="mk">мне</mark></h2>
       <div class="split__aside text-col">
         <p>Меня зовут Соня. ЮАР — место, в которое я влюбилась и куда всё время хочется возвращаться. С 2022 года я была здесь четыре раза, а летом 2026 впервые привезла сюда группу скалолазов.</p>
         <p class="muted">Я знаю, где жить, как добираться до секторов и куда поехать в день отдыха. Но привезти вас мне хочется не ради логистики. Я хочу показать это место таким, каким люблю его сама: с закатами над песчаником, долгими ужинами и людьми, с которыми потом не хочется прощаться.</p>
@@ -115,7 +115,7 @@
 <section class="section" id="trips">
   <div class="wrap trips">
     <div class="trips__intro">
-      <h2 class="h-l">Выезды летом 2027</h2>
+      <h2 class="h-l">Выезды летом <mark class="mk">2027</mark></h2>
       <p class="muted">Два выезда в Rocklands с тренером и одна поездка для тех, кто не лазает. В скалолазной группе до 8 человек — так все успевают познакомиться по-настоящему.</p>
       <a class="btn btn--line" href="#apply">Записаться</a>
     </div>
@@ -133,8 +133,8 @@
         <img src="assets/img/rocklands-boulder-900.webp" alt="Валун Rocklands под облачным небом" loading="lazy">
         <div>
           <div class="trip__place">Rocklands</div>
-          <div class="trip__dates">26 июля — 10 августа</div>
-          <p class="trip__desc">16 дней. Тренер — Антон Скрипилов. Проекты на скалах, дни у океана и вечера всей компанией.</p>
+          <div class="trip__dates">30 июля — 15 августа</div>
+          <p class="trip__desc">17 дней. Тренер — Полина. Проекты на скалах, дни у океана и вечера всей компанией.</p>
         </div>
         <div class="trip__bottom"><a class="btn btn--line-light" href="#apply" data-trip="rocklands-july">Хочу поехать</a></div>
       </article>
@@ -166,7 +166,7 @@
       <img src="assets/img/red-on-rock-2000.webp" srcset="assets/img/red-on-rock-1000.webp 1000w, assets/img/red-on-rock-2000.webp 2000w" sizes="100vw" alt="Девушка в красной футболке стоит на вершине оранжевого валуна" loading="lazy">
       <div class="road__grid">
         <div class="road__head">
-          <h2 class="h-l">Что я беру на себя</h2>
+          <h2 class="h-l">Что я беру <mark class="mk">на себя</mark></h2>
           <p class="road__sub">Ты лазаешь, отдыхаешь и знакомишься с людьми. Всё остальное — на мне.</p>
         </div>
         <div class="tk tk--3"><b>03</b><h3>Тренировки и страховка</h3><p>Тренер едет с группой: до поездки составит план, на месте поможет с проектами. Страховка входит в стоимость.</p></div>
@@ -185,7 +185,7 @@
 <section class="section" id="prep">
   <div class="wrap">
     <div class="split">
-      <h2 class="h-l">Подготовка начинается дома</h2>
+      <h2 class="h-l">Подготовка начинается <mark class="mk">дома</mark></h2>
       <p class="muted text-col split__aside" style="margin:0">На скалолазных выездах ещё до вылета ты знаешь, какие трассы хочешь пролезть и как к ним готовиться.</p>
     </div>
     <div class="prep">
@@ -230,7 +230,7 @@
 <section class="section" id="days">
   <div class="wrap">
     <div class="days__head">
-      <h2 class="h-xl">Как проходят дни</h2>
+      <h2 class="h-xl">Как проходят <mark class="mk">дни</mark></h2>
       <p class="muted text-col" style="margin:0">Мы чередуем дни на скалах и дни отдыха и подстраиваемся под погоду и под то, как чувствует себя группа. Здесь никто никого не гонит.</p>
     </div>
 
@@ -305,7 +305,7 @@
 <section class="section" id="reviews">
   <div class="wrap">
     <div class="split">
-      <h2 class="h-l">Что пишут после поездки</h2>
+      <h2 class="h-l">Что пишут <mark class="mk">после поездки</mark></h2>
       <p class="muted text-col split__aside" style="margin:0">Отзывы участников моих выездов — в Rocklands в 2026 году и в Джан-Туган. Из анкет после поездки и личных сообщений.</p>
     </div>
     <div class="reviews">
@@ -329,13 +329,13 @@
 <section class="section" id="team">
   <div class="wrap">
     <div class="split">
-      <h2 class="h-l">Кто едет с группой</h2>
+      <h2 class="h-l">Кто едет <mark class="mk">с группой</mark></h2>
       <p class="muted text-col split__aside" style="margin:0">Тренер отвечает за скалы. Я — за всё остальное и за то, чтобы каждому в группе было хорошо.</p>
     </div>
     <div class="team">
       <div class="person"><div class="person__ava"><img src="assets/img/organizer-1000.webp" alt="" loading="lazy"></div><div><b>Соня</b><small>организатор</small></div></div>
       <div class="person"><div class="person__ava">КГ</div><div><b>Костя Гнедаш</b><small>тренер, 18 июня — 4 июля · <span class="todo">фото и пара слов</span></small></div></div>
-      <div class="person"><div class="person__ava">АС</div><div><b>Антон Скрипилов</b><small>тренер, 26 июля — 10 августа · <span class="todo">фото и пара слов</span></small></div></div>
+      <div class="person"><div class="person__ava">П</div><div><b>Полина</b><small>тренер, 30 июля — 15 августа · <span class="todo">фамилия, фото и пара слов</span></small></div></div>
       <div class="person"><div class="person__ava">КТ</div><div><b>Кейптаун и окрестности</b><small>21 — 31 августа · <span class="todo">кто ведёт</span></small></div></div>
     </div>
   </div>
@@ -345,7 +345,7 @@
 <section class="section" id="faq">
   <div class="wrap">
     <div class="faq-head">
-      <h2 class="h-l">Частые вопросы</h2>
+      <h2 class="h-l">Частые <mark class="mk">вопросы</mark></h2>
     </div>
     <div class="faq-pics">
       <figure><img src="assets/img/couple-bay-1000.webp" alt="Двое улыбаются на фоне залива" loading="lazy"></figure>
@@ -368,7 +368,7 @@
 <section class="section" id="steps">
   <div class="wrap">
     <div class="split">
-      <h2 class="h-xl">Как записаться</h2>
+      <h2 class="h-xl">Как <mark class="mk">записаться</mark></h2>
       <p class="muted text-col split__aside" style="margin:0">От заявки до Rocklands — четыре шага. Первые три за тобой, дальше всё организую я.</p>
     </div>
     <div class="trail" id="trail">
@@ -402,7 +402,7 @@
   <div class="wrap">
     <div class="apply">
       <div class="apply__side">
-        <h2 class="h-l">Записаться на выезд</h2>
+        <h2 class="h-l">Записаться <mark class="mk">на выезд</mark></h2>
         <p class="muted">Расскажи немного о себе — я напишу, и мы познакомимся. Заявка ни к чему не обязывает.</p>
         <figure class="apply__photo"><img src="assets/img/group-lawn-1600.webp" alt="Группа участников выезда на газоне под пальмами" loading="lazy"></figure>
       </div>
@@ -412,7 +412,7 @@
         <label class="field" for="tripSelect">Выезд
           <select id="tripSelect" name="trip">
             <option value="rocklands-june">Rocklands, 18 июня — 4 июля</option>
-            <option value="rocklands-july">Rocklands, 26 июля — 10 августа</option>
+            <option value="rocklands-july">Rocklands, 30 июля — 15 августа</option>
             <option value="explore-sa">Кейптаун и окрестности, 21 — 31 августа</option>
             <option value="unsure">Пока не знаю</option>
           </select>
@@ -446,7 +446,7 @@
         <figure><img src="assets/img/ocean-1000.webp" alt="" loading="lazy"></figure>
       </div>
       <div class="footer__cols">
-        <div><b>Выезды 2027</b><a href="#trips">Rocklands · 18 июня — 4 июля</a><a href="#trips">Rocklands · 26 июля — 10 августа</a><a href="#trips">Кейптаун · 21 — 31 августа</a></div>
+        <div><b>Выезды 2027</b><a href="#trips">Rocklands · 18 июня — 4 июля</a><a href="#trips">Rocklands · 30 июля — 15 августа</a><a href="#trips">Кейптаун · 21 — 31 августа</a></div>
         <div><b>Разделы</b><a href="#about">Обо мне</a><a href="#how">Что я беру на себя</a><a href="#days">Как проходят дни</a><a href="#faq">Вопросы</a></div>
         <div><b>Связь</b><a href="#apply">Telegram <span class="todo">ссылка</span></a><a href="#apply">Instagram <span class="todo">ссылка</span></a><a href="#apply">Почта <span class="todo">адрес</span></a></div>
       </div>
@@ -454,7 +454,7 @@
 
     <p class="footer__note">Выезды в ЮАР для своих: скалы Rocklands, океан, звёзды и компания, в которой спокойно быть собой.</p>
   </div>
-  <div class="footer__word" aria-hidden="true"><span class="so">So</span>Korsh</div>
+  <div class="footer__word" aria-hidden="true"><span class="so">So</span><span class="swap"><span class="swap__w"><i style="--i:0">K</i><i style="--i:1">o</i><i style="--i:2">r</i><i style="--i:3">s</i><i style="--i:4">h</i></span><span class="swap__w swap__w--b"><i style="--i:0">C</i><i style="--i:1">l</i><i style="--i:2">i</i><i style="--i:3">m</i><i style="--i:4">b</i></span></span></div>
   <div class="wrap footer__bottom"><span>© 2027 SoKorsh</span><a href="#">Политика конфиденциальности</a><a href="#top">Наверх ↑</a></div>
 </footer>
 
@@ -499,6 +499,6 @@
 </dialog>
 
 <audio id="heroAudio" src="assets/video/hero-ambient.m4a" preload="none"></audio>
-<script src="js/main.js?v=20261122e"></script>
+<script src="js/main.js?v=20261207h"></script>
 </body>
 </html>
