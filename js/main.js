@@ -177,12 +177,6 @@
   function finishLoader() { loader.remove(); document.body.classList.remove('is-locked'); hero.classList.add('is-in'); }
 
   /* ---------------- Первый экран реагирует на мышь ---------------- */
-  var heroRoute = $('#heroRoute'), hrLen = heroRoute.getTotalLength();
-  heroRoute.style.strokeDasharray = hrLen; heroRoute.style.strokeDashoffset = hrLen;
-  if (!reduceMotion) heroRoute.style.transition = 'stroke-dashoffset 3.2s cubic-bezier(.5, 0, .2, 1) .3s';
-  var hrObs = new MutationObserver(function () { if (hero.classList.contains('is-in')) { heroRoute.style.strokeDashoffset = 0; hrObs.disconnect(); } });
-  hrObs.observe(hero, { attributes: true, attributeFilter: ['class'] });
-  if (hero.classList.contains('is-in')) heroRoute.style.strokeDashoffset = 0;
   if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     var mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
     hero.addEventListener('pointermove', function (e) {
