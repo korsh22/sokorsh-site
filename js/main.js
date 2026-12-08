@@ -389,6 +389,44 @@
     }
   })();
 
+  /* ---------------- Как проходят дни: переключатель и таймлайн ---------------- */
+  (function () {
+    var dy = $('.dy'); if (!dy) return;
+    var sw = $('.dy__switch', dy), tRock = $('#dyTabRock'), tRest = $('#dyTabRest'), pRock = $('#dyRock'), pRest = $('#dyRest');
+    function setTab(rest) {
+      sw.classList.toggle('is-rest', rest);
+      tRock.classList.toggle('is-active', !rest); tRest.classList.toggle('is-active', rest);
+      tRock.setAttribute('aria-selected', rest ? 'false' : 'true'); tRest.setAttribute('aria-selected', rest ? 'true' : 'false');
+      pRock.hidden = rest; pRest.hidden = !rest;
+      pRock.classList.toggle('is-active', !rest); pRest.classList.toggle('is-active', rest);
+      if (rest) clearTimeout(timer); else go(cur);
+    }
+    tRock.addEventListener('click', function () { setTab(false); });
+    tRest.addEventListener('click', function () { setTab(true); });
+
+    var steps = $$('.tl__step', dy), pics = $$('.tl__pics img', dy), box = $('.tl__pics', dy), cur = 0, timer = null, TIME = 4500, visible = false, hover = false;
+    dy.style.setProperty('--tl-time', TIME + 'ms');
+    function go(i) {
+      cur = (i + steps.length) % steps.length;
+      steps.forEach(function (s, k) { s.classList.toggle('is-active', k === cur); });
+      pics.forEach(function (p, k) { p.classList.toggle('is-active', k === cur); });
+      box.setAttribute('data-pic', cur);
+      var bar = steps[cur].querySelector('.tl__bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      clearTimeout(timer);
+      if (!reduceMotion && visible && !hover && !pRock.hidden) timer = setTimeout(function () { go(cur + 1); }, TIME);
+    }
+    steps.forEach(function (s, k) { s.querySelector('button').addEventListener('click', function () { go(k); }); });
+    pRock.addEventListener('mouseenter', function () { hover = true; dy.classList.add('is-paused'); clearTimeout(timer); });
+    pRock.addEventListener('mouseleave', function () { hover = false; dy.classList.remove('is-paused'); go(cur); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        dy.classList.toggle('is-run', visible && !reduceMotion);
+        if (visible) go(cur); else clearTimeout(timer);
+      }, { threshold: 0.3 }).observe(pRock.parentNode);
+    }
+  })();
+
   /* ---------------- Ресайз ---------------- */
   var lastW = window.innerWidth, rt;
   window.addEventListener('resize', function () {

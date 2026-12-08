@@ -870,3 +870,68 @@ body.is-driving .header { transform: translateY(-110%); }
   .coach__body { padding: 4px 6px 8px; }
   .org { border-radius: 22px; }
 }
+
+/* ===== Как проходят дни: переключатель и таймлайн ===== */
+.dy { max-width: 1120px; }
+.dy__switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: min(440px, 100%); margin: clamp(28px, 3.5vw, 40px) auto 0; padding: 5px; border-radius: 999px; background: var(--stone); isolation: isolate; }
+.dy__tab { position: relative; z-index: 1; min-height: 46px; border: 0; border-radius: 999px; background: none; color: var(--ink-muted); font: 500 15px/1 var(--sans); cursor: pointer; transition: color .3s; }
+.dy__tab.is-active { color: #fff; }
+.dy__knob { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: var(--ink); transition: transform .5s var(--ease); }
+.dy__switch.is-rest .dy__knob { transform: translateX(100%); }
+.dy__panel[hidden] { display: none !important; }
+.dy__panel { margin-top: clamp(28px, 3.5vw, 44px); }
+.dy__panel.is-active { animation: dy-in .6s var(--ease) both; }
+@keyframes dy-in { from { opacity: 0; transform: translateY(16px); } }
+
+.dy__rock { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.tl { position: relative; margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.tl::before { content: ""; position: absolute; left: 27px; top: 30px; bottom: 30px; width: 2px; background: var(--line); }
+.tl__step button { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; width: 100%; padding: 16px 18px 16px 0; border: 0; border-radius: 20px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden; transition: background .3s; }
+.tl__step button:hover { background: rgba(23, 26, 22, .04); }
+.tl__step.is-active button { background: var(--paper); box-shadow: 0 16px 36px -24px rgba(23, 26, 22, .4); }
+.tl__time { grid-row: span 2; justify-self: center; align-self: start; display: grid; place-items: center; width: 56px; height: 28px; margin-top: 2px; border-radius: 999px; background: var(--mist); box-shadow: 0 0 0 4px var(--mist); font-size: 12px; font-weight: 600; color: var(--ink-muted); transition: background .3s, color .3s; position: relative; z-index: 1; }
+.tl__step.is-active .tl__time { background: var(--sandstone); color: #fff; box-shadow: 0 0 0 4px var(--paper); }
+.tl__step b { font-weight: 500; font-size: clamp(18px, 1.6vw, 22px); letter-spacing: -.02em; }
+.tl__text { grid-column: 2; margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--ink-muted); max-height: 0; opacity: 0; overflow: hidden; transition: max-height .5s var(--ease), opacity .4s; }
+.tl__step.is-active .tl__text { max-height: 6em; opacity: 1; }
+.tl__bar { position: absolute; left: 72px; right: 18px; bottom: 0; height: 2px; background: var(--sandstone); transform: scaleX(0); transform-origin: left; }
+.dy.is-run .tl__step.is-active .tl__bar { animation: tl-prog var(--tl-time, 4.5s) linear forwards; }
+.dy.is-paused .tl__step.is-active .tl__bar { animation-play-state: paused; }
+@keyframes tl-prog { to { transform: scaleX(1); } }
+.tl__pics { position: relative; aspect-ratio: 4 / 4.2; max-height: 500px; border-radius: var(--r-lg); overflow: hidden; background: var(--stone); }
+.tl__pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .8s, transform 5s linear; }
+.tl__pics img.is-active { opacity: 1; transform: scale(1); }
+.tl__sun { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; background: #ffc14d; box-shadow: 0 0 0 8px rgba(255, 193, 77, .25), 0 0 40px 10px rgba(255, 170, 60, .5); transition: background .8s, box-shadow .8s, transform .8s var(--ease); }
+.tl__pics[data-pic="1"] .tl__sun { background: #fff3c4; transform: translateY(6px); }
+.tl__pics[data-pic="2"] .tl__sun { background: #ff7a3d; box-shadow: 0 0 0 8px rgba(255, 122, 61, .25), 0 0 40px 10px rgba(255, 90, 40, .45); transform: translateY(18px); }
+.tl__pics[data-pic="3"] .tl__sun { background: #f4f1e6; box-shadow: inset -12px -4px 0 0 #c9c4b4, 0 0 30px 6px rgba(255, 255, 255, .25); }
+
+.dy__rest { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.dy__rest[hidden] { display: none; }
+.rd { border-radius: 24px; overflow: hidden; background: var(--paper); transition: transform .4s var(--ease), box-shadow .4s; }
+.rd:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -26px rgba(23, 26, 22, .45); }
+.rd__img { aspect-ratio: 3 / 3.6; overflow: hidden; }
+.rd__img img, .rd__img video { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.rd:hover .rd__img img, .rd:hover .rd__img video { transform: scale(1.06); }
+.rd__body { padding: 14px 16px 18px; }
+.rd__tag { font-size: 12px; font-weight: 600; color: var(--sandstone-deep); }
+.rd h3 { margin: 4px 0 4px; font-weight: 500; font-size: 18px; letter-spacing: -.02em; }
+.rd p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-muted); }
+.dy__panel.is-active .rd { animation: dy-in .6s var(--ease) both; }
+.dy__panel.is-active .rd:nth-child(2) { animation-delay: .07s; } .dy__panel.is-active .rd:nth-child(3) { animation-delay: .14s; } .dy__panel.is-active .rd:nth-child(4) { animation-delay: .21s; }
+
+@media (max-width: 900px) {
+  .dy__rock { grid-template-columns: minmax(0, 1fr); }
+  .tl__pics { order: -1; aspect-ratio: 4 / 3; }
+  .dy__rest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .dy__tab { font-size: 14px; }
+  .tl__step button { padding-right: 12px; }
+  .tl__pics { border-radius: 22px; }
+  .dy__rest { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin-left: -18px; margin-right: -18px; padding: 0 18px 6px; scrollbar-width: none; }
+  .dy__rest::-webkit-scrollbar { display: none; }
+  .dy__rest[hidden] { display: none; }
+  .rd { flex: 0 0 74%; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .tl__pics img { transition: opacity .3s; transform: none !important; } }

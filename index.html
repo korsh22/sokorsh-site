@@ -9,7 +9,7 @@
   <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/video/hero-poster.webp" as="image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23e2561e%22/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=20261209k">
+  <link rel="stylesheet" href="css/style.css?v=20261209n">
 </head>
 <body class="is-locked">
 
@@ -266,36 +266,39 @@
 
 <!-- ===================== Как проходят дни ===================== -->
 <section class="section" id="days">
-  <div class="wrap">
-    <div class="days__head">
+  <div class="wrap dy">
+    <div class="sec-head">
       <h2 class="h-l">Как проходят <mark class="mk">дни</mark></h2>
-      <p class="muted text-col" style="margin:0">Мы чередуем дни на скалах и дни отдыха и подстраиваемся под погоду и под то, как чувствует себя группа. Здесь никто никого не гонит.</p>
+      <p class="muted pg-lead">Мы чередуем дни на скалах и дни отдыха и подстраиваемся под погоду и под то, как чувствует себя группа. Здесь никто никого не гонит.</p>
     </div>
 
-    <div class="feature">
-      <span class="feature__date">День на скалах</span>
-      <div>
-        <h3 class="h-m">Утром на скалы, вечером ужин</h3>
-        <ul>
-          <li>Едем в один из районов Rocklands и разминаемся</li>
-          <li>Пробуем разные линии и выбираем проекты</li>
-          <li>Тренер помогает с техникой и бетой</li>
-          <li>Вечером ужинаем всей группой</li>
-        </ul>
-      </div>
-      <div class="feature__pics">
-        <figure class="f1"><img src="assets/img/wall-climb-900.webp" alt="Скалолаз на высокой оранжевой стене, внизу крэшпэды" loading="lazy"></figure>
-        <figure class="f2"><img src="assets/img/highball-1000.webp" alt="Скалолаз на нависающем валуне" loading="lazy"></figure>
+    <div class="dy__switch" role="tablist" aria-label="Тип дня">
+      <button class="dy__tab is-active" type="button" role="tab" aria-selected="true" aria-controls="dyRock" id="dyTabRock">День на скалах</button>
+      <button class="dy__tab" type="button" role="tab" aria-selected="false" aria-controls="dyRest" id="dyTabRest">День отдыха</button>
+      <span class="dy__knob" aria-hidden="true"></span>
+    </div>
+
+    <div class="dy__panel dy__rock is-active" id="dyRock" role="tabpanel" aria-labelledby="dyTabRock">
+      <ol class="tl">
+        <li class="tl__step is-active" data-pic="0"><button type="button"><span class="tl__time">Утро</span><b>Едем на скалы</b><span class="tl__text">Едем в один из районов Rocklands и разминаемся.</span><i class="tl__bar"></i></button></li>
+        <li class="tl__step" data-pic="1"><button type="button"><span class="tl__time">День</span><b>Выбираем проекты</b><span class="tl__text">Пробуем разные линии и выбираем проекты. Тренер помогает с техникой и бетой.</span><i class="tl__bar"></i></button></li>
+        <li class="tl__step" data-pic="2"><button type="button"><span class="tl__time">Закат</span><b>Лазаем с фонарями</b><span class="tl__text">Иногда остаёмся на скалах после заката.</span><i class="tl__bar"></i></button></li>
+        <li class="tl__step" data-pic="3"><button type="button"><span class="tl__time">Вечер</span><b>Ужин всей группой</b><span class="tl__text">Вечером ужинаем всей группой.</span><i class="tl__bar"></i></button></li>
+      </ol>
+      <div class="tl__pics" aria-hidden="true">
+        <img class="is-active" src="assets/img/wall-climb-900.webp" alt="" loading="lazy">
+        <img src="assets/img/highball-1000.webp" alt="" loading="lazy">
+        <img src="assets/img/night-boulder-900.webp" alt="" loading="lazy">
+        <img src="assets/img/dinner-2-900.webp" alt="" loading="lazy">
+        <span class="tl__sun"></span>
       </div>
     </div>
 
-    <div class="cards">
-      <article class="card"><div class="card__img"><video class="autoplay" muted loop playsinline preload="none" poster="assets/video/safari-poster.webp" data-src="assets/video/safari.mp4" aria-label="Сафари: носорог, слоны, жираф и лев"></video></div><span class="card__tag">день отдыха</span><h3 class="h-s">Сафари</h3><p>Жирафы, слоны, носороги и антилопы.</p></article>
-      <article class="card"><div class="card__img"><img src="assets/img/ocean-1000.webp" alt="Девушка смотрит на океан с камней" loading="lazy"></div><span class="card__tag">день отдыха</span><h3 class="h-s">Океан и Кейптаун</h3><p>Chapman's Peak, пингвины, мыс Доброй Надежды.</p></article>
-      <article class="card"><div class="card__img"><img src="assets/img/vineyard-1000.webp" alt="Группа на винодельне на фоне гор" loading="lazy"></div><span class="card__tag">по желанию</span><h3 class="h-s">Винодельни</h3><p>Дегустация в долинах рядом с Кейптауном.</p></article>
-      <article class="card"><div class="card__img"><img src="assets/img/night-boulder-900.webp" alt="Ночной боулдеринг при свете фонарей" loading="lazy"></div><span class="card__tag">вечер</span><h3 class="h-s">Вечером с фонарями</h3><p>Иногда остаёмся на скалах после заката.</p></article>
-      <article class="card"><div class="card__img"><img src="assets/img/dinner-2-900.webp" alt="Группа ужинает за длинным столом" loading="lazy"></div><span class="card__tag">вечер</span><h3 class="h-s">Ужины</h3><p>Ужинаем всей группой.</p></article>
-      <article class="card"><div class="card__img"><img src="assets/img/bo-kaap-1000.webp" alt="Цветные дома квартала Бо-Кап" loading="lazy"></div><span class="card__tag">день отдыха</span><h3 class="h-s">Свободный день</h3><p>Можно никуда не ехать: прогулки, настолки, гриль.</p></article>
+    <div class="dy__panel dy__rest" id="dyRest" role="tabpanel" aria-labelledby="dyTabRest" hidden>
+      <article class="rd"><div class="rd__img"><video class="autoplay" muted loop playsinline preload="none" poster="assets/video/safari-poster.webp" data-src="assets/video/safari.mp4" aria-label="Сафари: носорог, слоны, жираф и лев"></video></div><div class="rd__body"><span class="rd__tag">день отдыха</span><h3>Сафари</h3><p>Жирафы, слоны, носороги и антилопы.</p></div></article>
+      <article class="rd"><div class="rd__img"><img src="assets/img/ocean-1000.webp" alt="Девушка смотрит на океан с камней" loading="lazy"></div><div class="rd__body"><span class="rd__tag">день отдыха</span><h3>Океан и Кейптаун</h3><p>Chapman's Peak, пингвины, мыс Доброй Надежды.</p></div></article>
+      <article class="rd"><div class="rd__img"><img src="assets/img/vineyard-1000.webp" alt="Группа на винодельне на фоне гор" loading="lazy"></div><div class="rd__body"><span class="rd__tag">по желанию</span><h3>Винодельни</h3><p>Дегустация в долинах рядом с Кейптауном.</p></div></article>
+      <article class="rd"><div class="rd__img"><img src="assets/img/bo-kaap-1000.webp" alt="Цветные дома квартала Бо-Кап" loading="lazy"></div><div class="rd__body"><span class="rd__tag">день отдыха</span><h3>Свободный день</h3><p>Можно никуда не ехать: прогулки, настолки, гриль.</p></div></article>
     </div>
   </div>
 </section>
@@ -534,6 +537,6 @@
 </dialog>
 
 <audio id="heroAudio" src="assets/video/hero-ambient.m4a" preload="none"></audio>
-<script src="js/main.js?v=20261209k"></script>
+<script src="js/main.js?v=20261209n"></script>
 </body>
 </html>
