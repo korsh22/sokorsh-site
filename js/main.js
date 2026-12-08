@@ -352,6 +352,43 @@
     marks.forEach(function (m) { m.classList.add('is-on'); });
   }
 
+  /* ---------------- Гайд: телефон сам листает экраны ---------------- */
+  (function () {
+    var gd = $('#guide'); if (!gd) return;
+    var tabs = $$('.gd__tab', gd), screens = $$('.ps', gd), cur = 0, timer = null, TIME = 4500, visible = false, hover = false;
+    function show(i) {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) { var on = k === cur; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      screens.forEach(function (s, k) { s.classList.toggle('is-active', k === cur); });
+      // перезапуск анимаций полоски и экрана
+      var bar = tabs[cur].querySelector('i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      schedule();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (reduceMotion || !visible || hover) return;
+      timer = setTimeout(function () { show(cur + 1); }, TIME);
+    }
+    gd.style.setProperty('--gd-time', TIME + 'ms');
+    tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); });
+    gd.addEventListener('mouseenter', function () { hover = true; gd.classList.add('is-paused'); clearTimeout(timer); });
+    gd.addEventListener('mouseleave', function () { hover = false; gd.classList.remove('is-paused'); show(cur); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        gd.classList.toggle('is-run', visible && !reduceMotion);
+        if (visible) show(cur); else clearTimeout(timer);
+      }, { threshold: 0.3 }).observe(gd);
+    }
+    var pl = $('#plan');
+    if (pl) {
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        var po = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { pl.classList.add('in'); po.disconnect(); } }, { threshold: 0.3 });
+        po.observe(pl);
+      } else pl.classList.add('in');
+    }
+  })();
+
   /* ---------------- Ресайз ---------------- */
   var lastW = window.innerWidth, rt;
   window.addEventListener('resize', function () {
