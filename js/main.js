@@ -342,7 +342,7 @@
   });
 
   /* ---------------- Маркер в заголовках ---------------- */
-  var marks = document.querySelectorAll('.mk');
+  var marks = document.querySelectorAll('.mk, .lead__text');
   if ('IntersectionObserver' in window) {
     var mio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-on'); mio.unobserve(en.target); } });

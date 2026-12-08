@@ -175,7 +175,7 @@ body.is-driving .header { transform: translateY(-110%); }
 .hero__title { margin: 0; display: flex; flex-direction: column; align-items: center; font-weight: 400; color: var(--cream); }
 .hero__kicker { font: 700 13px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
 .hero__row { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 40px); margin-top: clamp(8px, 1.2vw, 16px); }
-.hero__big { font-family: var(--display); font-size: clamp(96px, 18vw, 270px); line-height: .86; letter-spacing: -.01em; text-shadow: 0 6px 40px rgba(30, 14, 4, .35); }
+.hero__big { font-family: var(--display); font-size: clamp(40px, 8.2vw, 160px); line-height: .9; letter-spacing: -.01em; text-shadow: 0 6px 40px rgba(30, 14, 4, .35); }
 .hero__side { font: 700 13px/1.5 var(--sans); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
 .hero__row > .hero__side:first-child { text-align: right; }
 .hero__row > .hero__side:last-child { text-align: left; }
@@ -221,7 +221,17 @@ body.is-driving .header { transform: translateY(-110%); }
 
 /* ============ Зачем мы едем ============ */
 .why { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 120px); align-items: end; }
-.lead__text { margin: 0 auto; max-width: 22em; text-align: center; font-weight: 500; font-size: clamp(26px, 3vw, 44px); line-height: 1.18; letter-spacing: -.03em; text-wrap: balance; }
+.lead__text { position: relative; margin: 0 auto; max-width: 21em; text-align: left; text-indent: 1.7em; font-weight: 500; font-size: clamp(24px, 2.6vw, 38px); line-height: 1.16; letter-spacing: -.035em; }
+.lead__star { position: absolute; left: 0; top: .02em; text-indent: 0; color: var(--sandstone, #e2561e); font-size: .8em; }
+.lead__soft { color: var(--ink-faint); }
+.lead__text .nw { white-space: nowrap; }
+.pill { display: inline-block; vertical-align: -.12em; width: 0; height: .84em; margin: 0 .06em; border-radius: 999px; overflow: hidden; text-indent: 0; transition: width 1s cubic-bezier(.2, .75, .2, 1); }
+.pill img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lead__text.is-on .pill { width: 2.2em; }
+.lead__text.is-on .pill:nth-of-type(2) { transition-delay: .12s; }
+.lead__text.is-on .pill:nth-of-type(3) { transition-delay: .24s; }
+.lead__soft .pill { transition-delay: .36s !important; }
+@media (prefers-reduced-motion: reduce) { .pill { width: 2.2em; transition: none; } }
 .why__big { margin: 0; font-weight: 500; font-size: clamp(28px, 3.4vw, 50px); line-height: 1.12; letter-spacing: -.035em; text-wrap: pretty; }
 .why__text p { margin: 0 0 1em; max-width: 30em; }
 @media (max-width: 720px) { .why { grid-template-columns: minmax(0, 1fr); } }
@@ -319,9 +329,9 @@ body.is-driving .header { transform: translateY(-110%); }
 /* ============ Цитата поверх фото ============ */
 .quote { position: relative; min-height: min(86vh, 760px); display: grid; place-items: center; text-align: center; color: #fff; padding: 64px var(--gutter); isolation: isolate; overflow: hidden; }
 .quote > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.quote::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(15, 12, 8, .32); }
+.quote::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(10, 18, 22, .5), rgba(10, 18, 22, .22)); }
 .quote small { display: block; font-size: 13px; font-weight: 500; margin-bottom: 18px; }
-.quote blockquote { margin: 0 auto; max-width: 20em; font-weight: 500; font-size: clamp(26px, 3.4vw, 46px); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.quote blockquote { margin: 0 auto; max-width: 20em; font-weight: 500; font-size: clamp(26px, 3.4vw, 46px); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
 
 /* ============ Как проходят дни ============ */
 .days__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 120px); align-items: end; }
