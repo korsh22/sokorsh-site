@@ -217,7 +217,7 @@
   }
   // переезд в основной экран: бумага закрывает видео пятнами, под ней уже следующий блок
   function goMain() {
-    var target = $('#why');
+    var target = $('#about');
     if (reduceMotion) { target.scrollIntoView(); return; }
     var cv = document.createElement('canvas');
     cv.className = 'wipe'; document.body.appendChild(cv);
