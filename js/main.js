@@ -328,6 +328,10 @@
   });
 
   /* ---------------- Форма ---------------- */
+  // выезды: карточка под курсором (или в фокусе) раскрывается шире
+  var tripCards = $$('#tripsGrid .trip');
+  function openTrip(card) { tripCards.forEach(function (c) { c.classList.toggle('is-open', c === card); }); }
+  tripCards.forEach(function (c) { c.addEventListener('mouseenter', function () { openTrip(c); }); c.addEventListener('focusin', function () { openTrip(c); }); });
   $$('[data-trip]').forEach(function (a) { a.addEventListener('click', function () { $('#tripSelect').value = a.dataset.trip; }); });
   $('#leadForm').addEventListener('submit', function (e) {
     e.preventDefault();
