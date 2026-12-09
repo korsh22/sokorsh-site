@@ -9,7 +9,7 @@
   <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/video/hero-poster.webp" as="image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23e2561e%22/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=20261209r">
+  <link rel="stylesheet" href="css/style.css?v=20261209u">
 </head>
 <body class="is-locked">
 
@@ -305,7 +305,7 @@
 
 <!-- ===================== Вечера ===================== -->
 <section class="why-slider" id="evenings" aria-roledescription="слайдер" aria-label="Ради чего всё это">
-  <img class="why-slider__video" src="assets/img/cape-beach-2000.webp" srcset="assets/img/cape-beach-1000.webp 1000w, assets/img/cape-beach-2000.webp 2000w" sizes="100vw" alt="Пляж и горы у Кейптауна" loading="lazy" decoding="async">
+  <img class="why-slider__video" src="assets/img/cape-beach-2000.webp?v=2" srcset="assets/img/cape-beach-1000.webp?v=2 1000w, assets/img/cape-beach-2000.webp?v=2 2000w" sizes="100vw" alt="Пляж и горы у Кейптауна" loading="lazy" decoding="async">
   <div class="why-slider__shade"></div>
   <div class="wrap why-slider__in">
     <div class="why-slider__slides" id="whySlides" aria-live="polite">
@@ -371,23 +371,32 @@
             <li>На скалах поможет с техникой и выбором проектов</li>
             <li><span class="todo">опыт, любимые трассы, пара слов о себе</span></li>
           </ul>
+          <div class="coach__links">
+            <a class="coach__link" href="#" aria-label="Написать Косте в Telegram">Telegram <span aria-hidden="true">↗</span></a>
+            <a class="coach__link" href="#" aria-label="Instagram Кости">Instagram <span aria-hidden="true">↗</span></a>
+            <span class="todo">ссылки</span>
+          </div>
         </div>
       </article>
       <article class="coach">
-        <div class="coach__photo coach__photo--empty">
-          <span class="coach__initials" aria-hidden="true">П</span>
-          <span class="todo coach__todo">фото тренера</span>
+        <div class="coach__photo">
+          <img src="assets/img/coach-polina.webp" alt="Полина Иванова, тренер августовского выезда" loading="lazy" style="object-position: 50% 20%">
           <span class="coach__dates">30 июля — 15 августа</span>
         </div>
         <div class="coach__body">
           <span class="coach__chip">Тренер · август</span>
-          <h3 class="coach__name">Полина <span class="todo">фамилия</span></h3>
+          <h3 class="coach__name">Полина Иванова</h3>
           <p class="coach__role">Отвечает за скалы на августовском выезде.</p>
           <ul class="coach__facts">
             <li>Составит тренировочный план до поездки</li>
             <li>На скалах поможет с техникой и выбором проектов</li>
             <li><span class="todo">опыт, любимые трассы, пара слов о себе</span></li>
           </ul>
+          <div class="coach__links">
+            <a class="coach__link" href="#" aria-label="Написать Полине в Telegram">Telegram <span aria-hidden="true">↗</span></a>
+            <a class="coach__link" href="#" aria-label="Instagram Полины">Instagram <span aria-hidden="true">↗</span></a>
+            <span class="todo">ссылки</span>
+          </div>
         </div>
       </article>
     </div>
@@ -544,6 +553,6 @@
 </dialog>
 
 <audio id="heroAudio" src="assets/video/hero-ambient.m4a" preload="none"></audio>
-<script src="js/main.js?v=20261209r"></script>
+<script src="js/main.js?v=20261209u"></script>
 </body>
 </html>
