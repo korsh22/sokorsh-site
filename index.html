@@ -9,7 +9,7 @@
   <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/video/hero-poster.webp" as="image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23e2561e%22/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=20261209n">
+  <link rel="stylesheet" href="css/style.css?v=20261209r">
 </head>
 <body class="is-locked">
 
@@ -305,10 +305,9 @@
 
 <!-- ===================== Вечера ===================== -->
 <section class="why-slider" id="evenings" aria-roledescription="слайдер" aria-label="Ради чего всё это">
-  <img class="why-slider__video" src="assets/img/group-arch-2000.webp" srcset="assets/img/group-arch-1000.webp 1000w, assets/img/group-arch-2000.webp 2000w" sizes="100vw" alt="" loading="lazy" decoding="async">
+  <img class="why-slider__video" src="assets/img/cape-beach-2000.webp" srcset="assets/img/cape-beach-1000.webp 1000w, assets/img/cape-beach-2000.webp 2000w" sizes="100vw" alt="Пляж и горы у Кейптауна" loading="lazy" decoding="async">
   <div class="why-slider__shade"></div>
   <div class="wrap why-slider__in">
-    <h2 class="why-slider__title">Ради чего всё это:</h2>
     <div class="why-slider__slides" id="whySlides" aria-live="polite">
       <article class="ws is-active" id="ws-1" role="group" aria-roledescription="слайд" aria-label="1 из 4">
         <h3>Люди рядом</h3>
@@ -328,12 +327,6 @@
       </article>
     </div>
     <div class="why-slider__nav">
-      <div class="why-slider__tabs" role="tablist" aria-label="Слайды">
-        <button class="wt is-active" type="button" role="tab" aria-selected="true" aria-controls="ws-1"><i><span></span></i>01 Люди</button>
-        <button class="wt" type="button" role="tab" aria-selected="false" aria-controls="ws-2"><i><span></span></i>02 Скалы</button>
-        <button class="wt" type="button" role="tab" aria-selected="false" aria-controls="ws-3"><i><span></span></i>03 Звёзды</button>
-        <button class="wt" type="button" role="tab" aria-selected="false" aria-controls="ws-4"><i><span></span></i>04 Другой мир</button>
-      </div>
       <div class="why-slider__arrows">
         <button class="wa" type="button" id="wsPrev" aria-label="Предыдущий слайд">←</button>
         <button class="wa" type="button" id="wsNext" aria-label="Следующий слайд">→</button>
@@ -365,9 +358,8 @@
     </div>
     <div class="coaches">
       <article class="coach">
-        <div class="coach__photo coach__photo--empty">
-          <span class="coach__initials" aria-hidden="true">КГ</span>
-          <span class="todo coach__todo">фото тренера</span>
+        <div class="coach__photo">
+          <img src="assets/img/coach-kostya.webp" alt="Костя Гнедаш, тренер июньского выезда" loading="lazy">
           <span class="coach__dates">18 июня — 4 июля</span>
         </div>
         <div class="coach__body">
@@ -399,11 +391,26 @@
         </div>
       </article>
     </div>
-    <a class="org" href="#about">
-      <span class="org__ava"><img src="assets/img/organizer-1000.webp" alt="" loading="lazy"></span>
-      <span class="org__text"><b>Соня, организатор</b><small>Всё остальное — жильё, машины, дни отдыха и атмосфера — на мне</small></span>
-      <span class="org__go" aria-hidden="true">↗</span>
-    </a>
+    <article class="me">
+      <div class="me__photo">
+        <img src="assets/img/organizer-1000.webp" alt="Соня, организатор выездов" loading="lazy">
+        <span class="coach__dates">Оба выезда</span>
+      </div>
+      <div class="me__body">
+        <span class="coach__chip me__chip">Организатор · июнь и август</span>
+        <h3 class="coach__name">Соня</h3>
+        <p class="me__role">Тренер отвечает за скалы, я — за всё остальное: жильё, машины, дни отдыха и атмосферу в группе.</p>
+      </div>
+      <div class="me__stats">
+        <div class="me__stat"><b>2019</b><span>лазаю с этого года</span></div>
+        <div class="me__stat"><b>7C</b><span>максимальная категория на боулдере</span></div>
+      </div>
+      <ul class="me__facts">
+        <li><span aria-hidden="true">01</span>Готовлю вкусные завтраки</li>
+        <li><span aria-hidden="true">02</span>Создаю атмосферу</li>
+        <li><span aria-hidden="true">03</span>Люблю планировать каждый шаг</li>
+      </ul>
+    </article>
   </div>
 </section>
 
@@ -537,6 +544,6 @@
 </dialog>
 
 <audio id="heroAudio" src="assets/video/hero-ambient.m4a" preload="none"></audio>
-<script src="js/main.js?v=20261209n"></script>
+<script src="js/main.js?v=20261209r"></script>
 </body>
 </html>

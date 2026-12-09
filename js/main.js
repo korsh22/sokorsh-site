@@ -281,7 +281,7 @@
         t.classList.toggle('is-done', k < i);
         t.classList.remove('is-active'); t.setAttribute('aria-selected', k === i ? 'true' : 'false');
       });
-      void tabs[i].offsetWidth; tabs[i].classList.add('is-active'); // перезапуск полоски прогресса
+      if (tabs[i]) tabs[i].classList.add('is-active');
       schedule();
     }
     function schedule() {
