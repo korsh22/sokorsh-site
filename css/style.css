@@ -526,7 +526,7 @@ body.is-driving .header { transform: translateY(-110%); }
 .footer__cta { display: flex; justify-content: space-between; align-items: end; gap: 28px; flex-wrap: wrap; padding-bottom: clamp(36px, 5vw, 64px); border-bottom: 1px solid rgba(238, 240, 235, .16); }
 .footer__say { margin: 0; font-weight: 500; font-size: clamp(40px, 6vw, 88px); line-height: 1; letter-spacing: -.045em; }
 .footer__actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.footer__mid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 5vw, 80px); padding-block: clamp(32px, 4vw, 56px); align-items: start; }
+.footer__mid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 80px); padding-block: clamp(32px, 4vw, 56px); align-items: start; }
 .footer__strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .footer__strip figure { aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; }
 .footer__strip figure:nth-child(even) { transform: translateY(18px); }
