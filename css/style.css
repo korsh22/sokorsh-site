@@ -536,8 +536,13 @@ body.is-driving .header { transform: translateY(-110%); }
 .footer__cols a { display: block; text-decoration: none; color: rgba(238, 240, 235, .68); margin-bottom: 8px; }
 .footer__cols a:hover { color: #fff; }
 .footer .todo { color: #ffad8a; }
+.footer { container-type: inline-size; }
+@media (min-width: 900px) {
+  .footer { max-width: 1200px; margin-inline: auto; width: calc(100% - 2 * var(--gutter)); }
+  .footer > .wrap { padding-left: clamp(32px, 4vw, 64px); padding-right: clamp(32px, 4vw, 64px); }
+}
 .footer__note { margin: 0; max-width: 34em; font-size: 15px; color: rgba(238, 240, 235, .68); }
-.footer__word { margin-top: clamp(24px, 4vw, 48px); font-family: var(--logo); font-weight: 800; font-size: clamp(54px, 15vw, 236px); line-height: .8; letter-spacing: -.04em; text-align: center; white-space: nowrap; user-select: none; color: #eef0eb; }
+.footer__word { margin-top: clamp(24px, 4vw, 48px); font-family: var(--logo); font-weight: 800; font-size: 15vw; font-size: 15cqi; line-height: .8; letter-spacing: -.04em; text-align: center; white-space: nowrap; user-select: none; color: #eef0eb; }
 .footer__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 22px max(24px, env(safe-area-inset-bottom, 0px)); font-size: 13px; color: rgba(238, 240, 235, .6); }
 .footer__bottom a { text-decoration: none; }
 .footer__bottom a:hover { color: #fff; }
@@ -600,10 +605,19 @@ body.is-driving .header { transform: translateY(-110%); }
 .ab__tag { position: absolute; top: 16px; left: 16px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; background: rgba(255, 255, 255, .18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .ab__photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(20px, 2vw, 28px); font-weight: 500; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
 .ab__side { display: flex; flex-direction: column; gap: clamp(20px, 2vw, 28px); }
-.ab__facts { margin: 0; }
-.ab__facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(23, 26, 22, .12); font-size: 14px; }
-.ab__facts dt { color: var(--ink-faint); }
-.ab__facts dd { margin: 0; text-align: right; font-weight: 500; }
+.ab__path-title { margin: 6px 0 0; font-weight: 500; font-size: 20px; line-height: 1.2; letter-spacing: -.02em; }
+.ab__path { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.ab__path li { position: relative; flex: 1 0 auto; padding: 0 0 24px 28px; }
+.ab__path li::before { content: ""; position: absolute; left: 0; top: 7px; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--sandstone); background: var(--mist); z-index: 1; box-sizing: border-box; }
+.ab__path li::after { content: ""; position: absolute; left: 5.5px; top: 20px; bottom: -7px; width: 2px; background: rgba(23, 26, 22, .14); }
+.ab__path li:last-child { flex: 0 0 auto; padding-bottom: 0; }
+.ab__path li:last-child::after { display: none; }
+.ab__path .is-next::before { background: var(--sandstone); }
+.ab__path b { display: block; font-weight: 500; font-size: 26px; line-height: 1; letter-spacing: -.03em; }
+.ab__path span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--ink-muted); }
+.ab__path a { display: inline-block; margin-top: 10px; padding-block: 4px; font-size: 15px; font-weight: 500; color: var(--sandstone-deep); text-decoration: none; }
+.ab__path a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ab__path i { font-style: normal; }
 .ab__card { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2vw, 28px); border-radius: var(--r-md, 22px); background: #fff; }
 .ab__card p { margin: 0; font-size: 15px; line-height: 1.5; }
 .ab__ava { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; }
@@ -793,8 +807,9 @@ body.is-driving .header { transform: translateY(-110%); }
   .ab__link { margin-top: 4px; }
 
   /* факты — белой карточкой */
-  .ab__facts { padding: 4px 16px; border-radius: 20px; background: var(--paper); }
-  .ab__facts > div:last-child { border-bottom: 0; }
+  .ab__side { padding: 20px; border-radius: 20px; background: var(--paper); }
+  .ab__path li::before { background: var(--paper); }
+  .ab__path .is-next::before { background: var(--sandstone); }
 
   /* «Что я беру на себя»: пункты карточками с иконкой-номером */
   .inc__aside { text-align: center; }
@@ -827,7 +842,7 @@ body.is-driving .header { transform: translateY(-110%); }
 
   .team .person { padding: 12px; border-radius: 20px; background: var(--paper); border: 0; }
   .footer { margin: 10px 8px 8px; border-radius: 28px; }
-  .footer__word { font-size: 13.5vw; letter-spacing: -.05em; }
+  .footer__word { font-size: 13.5vw; font-size: 13.5cqi; letter-spacing: -.05em; }
 }
 
 /* ===== Кто едет с группой: карточки тренеров ===== */
