@@ -217,7 +217,7 @@
   }
   // переезд в основной экран: бумага закрывает видео пятнами, под ней уже следующий блок
   function goMain() {
-    var target = $('#about');
+    var target = $('.lead');
     if (reduceMotion) { target.scrollIntoView(); return; }
     var cv = document.createElement('canvas');
     cv.className = 'wipe'; document.body.appendChild(cv);
@@ -314,17 +314,7 @@
     if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
   }
   function closeModal(d) { if (d.open) { if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); } }
-  // темы в окне вопроса: подставляют готовый текст, но не стирают написанное человеком
-  var askTopics = $$('.ask__topics button'), askText = $('#q-text');
-  function pickTopic(key) {
-    var auto = !askText.value.trim() || askTopics.some(function (t) { return t.dataset.text && t.dataset.text === askText.value; });
-    askTopics.forEach(function (t) {
-      var on = t.dataset.q === key; t.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on && auto) askText.value = t.dataset.text;
-    });
-  }
-  askTopics.forEach(function (t) { t.addEventListener('click', function () { pickTopic(t.dataset.q); askText.focus(); askText.setSelectionRange(askText.value.length, askText.value.length); }); });
-  $$('[data-open]').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.topic) pickTopic(b.dataset.topic); openModal(b.dataset.open); }); });
+  $$('[data-open]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openModal(b.dataset.open); }); });
   $$('dialog.modal').forEach(function (d) {
     d.addEventListener('click', function (e) { if (e.target === d) closeModal(d); });
     $$('[data-close]', d).forEach(function (c) { c.addEventListener('click', function () { closeModal(d); }); });
@@ -358,7 +348,6 @@
     return ok;
   }
   $$('.agree input').forEach(function (b) { b.addEventListener('change', function () { if (b.checked) { b.parentNode.classList.remove('is-miss'); $('.form__msg', b.form).textContent = ''; } }); });
-  $('#askForm').addEventListener('reset', function () { askTopics.forEach(function (t) { t.setAttribute('aria-pressed', 'false'); }); });
   $('#askForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target, msg = $('#askMsg');
@@ -372,14 +361,63 @@
   var tripCards = $$('#tripsGrid .trip');
   function openTrip(card) { tripCards.forEach(function (c) { c.classList.toggle('is-open', c === card); }); }
   tripCards.forEach(function (c) { c.addEventListener('mouseenter', function () { openTrip(c); }); c.addEventListener('focusin', function () { openTrip(c); }); });
-  $$('[data-trip]').forEach(function (a) { a.addEventListener('click', function () { $('#tripSelect').value = a.dataset.trip; }); });
-  $('#leadForm').addEventListener('submit', function (e) {
+  // все кнопки записи открывают окно; с карточки выезда сразу подставляются её даты
+  $$('a[href="#apply"]').forEach(function (a) {
+    a.setAttribute('aria-haspopup', 'dialog');
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (a.dataset.trip) $('#p-trip').value = a.dataset.trip;
+      $('#applyMsg').textContent = '';
+      openModal('apply');
+    });
+  });
+  function sendLead(e) {
     e.preventDefault();
-    var f = e.target, msg = $('#formMsg');
+    var f = e.target, msg = $('.form__msg', f);
     if (!f.elements.name.value.trim() || !f.elements.contact.value.trim()) { msg.textContent = 'Напиши, пожалуйста, имя и Telegram или телефон.'; return; }
     if (!agreed(f, msg)) return;
     sendForm(f, msg, { type: 'lead', name: f.elements.name.value, contact: f.elements.contact.value, trip: f.elements.trip.value, text: f.elements.comment.value }, 'Заявка отправлена! Скоро напишу тебе.');
-  });
+  }
+  $('#leadForm').addEventListener('submit', sendLead);
+  $('#applyForm').addEventListener('submit', sendLead);
+
+  /* ---------------- Тренеры на телефоне: выбираешь даты — появляется тренер ---------------- */
+  (function () {
+    var btns = $$('.pick button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) {
+          var on = x === b;
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          document.getElementById(x.getAttribute('aria-controls')).classList.toggle('is-picked', on);
+        });
+      });
+    });
+  })();
+
+  /* ---------------- Отзывы: листаются пальцем, мышью и стрелками ---------------- */
+  (function () {
+    var list = $('#rvList'), prev = $('#rvPrev'), next = $('#rvNext'), x0 = 0, s0 = 0, drag = false;
+    function edges() { prev.disabled = list.scrollLeft < 8; next.disabled = list.scrollLeft > list.scrollWidth - list.clientWidth - 8; }
+    function move(dir) {
+      var step = list.children[1].offsetLeft - list.children[0].offsetLeft;
+      var n = Math.max(1, Math.floor(list.clientWidth * 0.8 / step));
+      list.scrollBy({ left: dir * n * step, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    list.addEventListener('scroll', edges, { passive: true });
+    list.addEventListener('scrollend', edges);
+    window.addEventListener('resize', edges);
+    list.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button) return; drag = true; x0 = e.clientX; s0 = list.scrollLeft; });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (Math.abs(e.clientX - x0) > 4) list.classList.add('is-drag');
+      list.scrollLeft = s0 - (e.clientX - x0);
+    });
+    window.addEventListener('pointerup', function () { drag = false; list.classList.remove('is-drag'); });
+    edges();
+  })();
 
   /* ---------------- Маркер в заголовках ---------------- */
   var marks = document.querySelectorAll('.mk, .lead__text');
