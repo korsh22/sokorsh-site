@@ -329,6 +329,27 @@
     d.addEventListener('click', function (e) { if (e.target === d) closeModal(d); });
     $$('[data-close]', d).forEach(function (c) { c.addEventListener('click', function () { closeModal(d); }); });
   });
+  // Заявки и вопросы уходят в Telegram через Google Apps Script. Здесь только его адрес: ключ бота хранится в самом скрипте.
+  var LEADS_URL = '';
+  function sendForm(f, msg, data, done) {
+    if (!LEADS_URL) { msg.textContent = 'Форма пока в тестовом режиме: сообщение никуда не отправилось.'; return; }
+    var btn = $('button[type="submit"]', f);
+    if (btn.disabled) return;
+    var label = btn.textContent, ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 25000);
+    btn.disabled = true; btn.textContent = 'Отправляю…'; msg.textContent = '';
+    data.agree = true;
+    // обычный текст вместо JSON-заголовка: иначе браузер шлёт предварительный запрос, который Google не принимает
+    fetch(LEADS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), signal: ctl.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error('not sent'); f.reset(); msg.textContent = done; })
+      .catch(function () {
+        msg.textContent = 'Не получилось отправить. Напиши мне, пожалуйста, в ';
+        var a = document.createElement('a');
+        a.href = 'https://t.me/korzh22'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Telegram';
+        msg.appendChild(a); msg.appendChild(document.createTextNode('.'));
+      })
+      .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = label; });
+  }
   // без галочки согласия форма не отправляется
   function agreed(f, msg) {
     var box = f.elements.agree, ok = box.checked;
@@ -337,13 +358,13 @@
     return ok;
   }
   $$('.agree input').forEach(function (b) { b.addEventListener('change', function () { if (b.checked) { b.parentNode.classList.remove('is-miss'); $('.form__msg', b.form).textContent = ''; } }); });
+  $('#askForm').addEventListener('reset', function () { askTopics.forEach(function (t) { t.setAttribute('aria-pressed', 'false'); }); });
   $('#askForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target, msg = $('#askMsg');
     if (!f.elements.contact.value.trim() || !f.elements.question.value.trim()) { msg.textContent = 'Напиши, пожалуйста, контакт и вопрос.'; return; }
     if (!agreed(f, msg)) return;
-    // TODO: отправка вопроса вместе с заявками (Telegram-бот)
-    msg.textContent = 'Форма пока в тестовом режиме: вопрос никуда не отправился.';
+    sendForm(f, msg, { type: 'question', name: f.elements.name.value, contact: f.elements.contact.value, text: f.elements.question.value }, 'Вопрос отправлен! Скоро отвечу.');
   });
 
   /* ---------------- Форма ---------------- */
@@ -357,8 +378,7 @@
     var f = e.target, msg = $('#formMsg');
     if (!f.elements.name.value.trim() || !f.elements.contact.value.trim()) { msg.textContent = 'Напиши, пожалуйста, имя и Telegram или телефон.'; return; }
     if (!agreed(f, msg)) return;
-    // TODO: подключить отправку заявки (Telegram-бот), когда будет готов хостинг
-    msg.textContent = 'Форма пока в тестовом режиме: заявка никуда не отправилась.';
+    sendForm(f, msg, { type: 'lead', name: f.elements.name.value, contact: f.elements.contact.value, trip: f.elements.trip.value, text: f.elements.comment.value }, 'Заявка отправлена! Скоро напишу тебе.');
   });
 
   /* ---------------- Маркер в заголовках ---------------- */

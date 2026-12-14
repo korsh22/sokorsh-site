@@ -1040,3 +1040,28 @@ body.is-driving .header { transform: translateY(-110%); }
 /* шапка: шесть пунктов в одну строку на небольших экранах */
 .header nav a { white-space: nowrap; }
 @media (min-width: 901px) and (max-width: 1180px) { .header nav { gap: 0; font-size: 14px; } .header nav a { padding-inline: 10px; } }
+
+/* строки без одиноких слов в конце абзаца */
+p, li, blockquote { text-wrap: pretty; }
+.pg-lead, .sec-head p { text-wrap: balance; }
+@media (max-width: 900px) { .inc__sub, .days__head p, .trips__intro p { text-wrap: balance; } }
+
+/* таймлайн: плашка времени не прижата к краю карточки */
+.tl__step button { padding-left: 12px; }
+.tl__bar { left: 84px; }
+
+/* подвал: на узких телефонах почта не помещается в половину экрана */
+@media (max-width: 390px) { .footer__cols > div { grid-column: 1 / -1; } }
+.tl::before { left: 39px; }
+
+/* самые узкие телефоны, 320–350px */
+@media (max-width: 350px) {
+  .logo { font-size: 18px; }
+  .me__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .me__stat { padding: 12px; }
+  .me__stat b { font-size: 27px; }
+  .ws h3 { font-size: 36px; }
+}
+
+/* переход по меню на телефоне: шапка не закрывает заголовок раздела */
+@media (max-width: 900px) { .section[id] { scroll-margin-top: 40px; } }
