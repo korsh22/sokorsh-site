@@ -9,7 +9,7 @@
   <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/video/hero-poster.webp" as="image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23e2561e%22/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=20261214w">
+  <link rel="stylesheet" href="css/style.css?v=20261214y">
 </head>
 <body class="is-locked">
 
@@ -43,6 +43,7 @@
     </nav>
     <a class="logo" href="#top" aria-label="SoKorsh — наверх"><span class="so">So</span><span class="swap" aria-hidden="true"><span class="swap__w"><i style="--i:0">K</i><i style="--i:1">o</i><i style="--i:2">r</i><i style="--i:3">s</i><i style="--i:4">h</i></span><span class="swap__w swap__w--b"><i style="--i:0">C</i><i style="--i:1">l</i><i style="--i:2">i</i><i style="--i:3">m</i><i style="--i:4">b</i></span></span></a>
     <nav class="header__right" aria-label="Ещё разделы">
+      <a href="#price">Стоимость</a>
       <a href="#faq">Вопросы</a>
       <a href="#apply">Записаться</a>
     </nav>
@@ -53,6 +54,7 @@
     <a href="#trips">Выезды</a>
     <a href="#about">Обо мне</a>
     <a href="#how">Что входит</a>
+    <a href="#price">Стоимость</a>
     <a href="#days">Как проходит выезд</a>
     <a href="#faq">Вопросы</a>
     <a href="#steps">Как записаться</a>
@@ -69,6 +71,7 @@
   <div class="hero__content" id="heroContent">
     <h1 class="hero__title"><span class="hero__kicker">Путешествие в</span><span class="hero__row"><span class="hero__side">18 июня <br>— 4 июля</span><span class="hero__big">ROCKLANDS</span><span class="hero__side">30 июля <br>— 15 августа</span></span></h1>
     <p class="hero__tag"><b>100%</b> <em>отпуска</em> <b>0%</b> <em>забот</em></p>
+    <p class="hero__what">Скалолазный выезд в ЮАР с тренером <span>17 дней · 1850&nbsp;$</span></p>
     <p class="hero__sub hero__sub--strong">Всё уже организовано за тебя: тебе нужно только приехать и наслаждаться самым лучшим отпуском в твоей жизни!</p>
     <div class="hero__actions">
       <button class="go" id="goSound" type="button"><span class="go__label">Поехали</span><span class="go__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -167,6 +170,48 @@
         <li class="tk"><span class="tk__n">06</span><h3>Вечерний досуг</h3><p>Ужины, дегустация вина, настолки, обсуждение проектов и планов.</p></li>
         <li class="tk"><span class="tk__n">07</span><h3>Забота и комфорт</h3><p>Слежу за тем, чтобы всем было комфортно и уютно. Ваши позитивные эмоции на первом месте!&nbsp;🙂</p></li>
     </ol>
+  </div>
+</section>
+
+<!-- ===================== Стоимость ===================== -->
+<section class="section" id="price">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h-l">Сколько стоит <mark class="mk">выезд</mark></h2>
+      <p class="muted pg-lead">Цена одинаковая для июня и августа.</p>
+    </div>
+    <div class="cost">
+      <div class="cost__main">
+        <span class="cost__for">17 дней, с человека</span>
+        <div class="cost__sum">1850&nbsp;$</div>
+        <dl class="cost__pay">
+          <div><dt>Предоплата</dt><dd>25%</dd></div>
+          <div><dt>Остальное</dt><dd>до начала выезда</dd></div>
+          <div><dt>Оплата</dt><dd>в рублях по курсу ЦБ</dd></div>
+        </dl>
+        <a class="btn btn--light" href="#apply">Хочу поехать</a>
+      </div>
+      <div class="cost__in">
+        <h3>Уже входит</h3>
+        <ul>
+          <li>Большой дом в Кейптауне и дом в Rocklands</li>
+          <li>Все переезды по ЮАР</li>
+          <li>Тренировки на скалах с тренером</li>
+          <li>Тренировочный план и гайд по Rocklands</li>
+          <li>Завтраки</li>
+          <li>Страховка на время поездки</li>
+          <li>Мерч, созданный для вашего выезда</li>
+        </ul>
+      </div>
+      <div class="cost__out">
+        <h3>Оплачивается отдельно</h3>
+        <ul>
+          <li><span>Авиабилеты</span><b>100–120 тысяч&nbsp;₽</b></li>
+          <li><span>Обеды и ужины, экскурсии, личные расходы</span><b>от 40 тысяч&nbsp;₽</b></li>
+        </ul>
+        <p>Суммы — по опыту прошлых лет. Всё зависит от того, куда ты хочешь ездить в дни отдыха и как питаться.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -543,6 +588,6 @@
 </dialog>
 
 <audio id="heroAudio" src="assets/video/hero-ambient.m4a" preload="none"></audio>
-<script src="js/main.js?v=20261214w"></script>
+<script src="js/main.js?v=20261214y"></script>
 </body>
 </html>
