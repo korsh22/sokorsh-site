@@ -598,9 +598,9 @@ body.is-driving .header { transform: translateY(-110%); }
 .ab__link:hover span { background: var(--sandstone); color: #fff; }
 .ab__photo { position: relative; margin: 0; min-height: clamp(480px, 40vw, 600px); border-radius: var(--r-md, 22px); overflow: hidden; color: #fff; isolation: isolate; }
 .ab__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.ab__photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10, 12, 14, .72), rgba(10, 12, 14, 0) 55%); }
+.ab__photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10, 12, 14, .82), rgba(10, 12, 14, .55) 32%, rgba(10, 12, 14, 0) 62%); }
 .ab__tag { position: absolute; top: 16px; left: 16px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; background: rgba(255, 255, 255, .18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.ab__photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(20px, 2vw, 28px); font-weight: 500; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
+.ab__photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(20px, 2vw, 28px); font-weight: 500; font-size: 16px; line-height: 1.35; letter-spacing: -.01em; text-wrap: pretty; }
 .ab__side { display: flex; flex-direction: column; gap: clamp(20px, 2vw, 28px); }
 .ab__path-title { margin: 6px 0 0; font-weight: 500; font-size: 20px; line-height: 1.2; letter-spacing: -.02em; }
 .ab__path { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
@@ -614,6 +614,7 @@ body.is-driving .header { transform: translateY(-110%); }
 .ab__path span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--ink-muted); }
 .ab__path a { display: inline-block; margin-top: 10px; padding-block: 4px; font-size: 15px; font-weight: 500; color: var(--sandstone-deep); text-decoration: none; }
 .ab__path a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ab__path .ab__inline { display: inline; margin: 0; padding: 0; font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .ab__path i { font-style: normal; }
 .ab__card { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2vw, 28px); border-radius: var(--r-md, 22px); background: #fff; }
 .ab__card p { margin: 0; font-size: 15px; line-height: 1.5; }
@@ -627,7 +628,7 @@ body.is-driving .header { transform: translateY(-110%); }
   .ab { grid-template-columns: minmax(0, 1fr); }
   .ab__photo { min-height: 0; aspect-ratio: 3 / 4.3; }
   .ab__photo img { object-position: 50% 20%; }
-  .ab__photo figcaption { font-size: 17px; }
+  .ab__photo figcaption { font-size: 15px; }
 }
 
 /* Что я беру на себя: слева заголовок и фото, справа список */
