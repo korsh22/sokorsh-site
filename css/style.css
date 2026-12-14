@@ -572,7 +572,7 @@ body.is-driving .header { transform: translateY(-110%); }
   .header nav, .header .header__right .btn { display: none; }
   .header__in { grid-template-columns: 1fr auto; }
   .burger { display: block; }
-  .menu { display: none; padding: 8px 0 18px; }
+  .menu { display: none; padding-top: 8px; padding-bottom: 18px; }
   .header.is-open { background: var(--mist); color: var(--ink); }
   .header.is-open .menu { display: grid; }
   .menu a { padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 18px; }
@@ -1196,18 +1196,47 @@ p, li, blockquote { text-wrap: pretty; }
 }
 @media (max-width: 350px) { .header__cta { padding: 0 11px; font-size: 13px; } .header__in { gap: 6px; } }
 
-/* запись на телефоне: короткая яркая карточка, форма открывается в окне */
+/* запись на телефоне: карточка как у тренеров и выездов, форма открывается в окне */
 .apply__open { display: none; }
 @media (max-width: 640px) {
-  .section#apply { padding: 8px; background: var(--sandstone-deep); color: #fff; }
-  .section#apply .wrap { padding: 0; }
-  .section#apply .apply { padding: 0; background: none; border-radius: 0; }
+  .section#apply { margin: 0; padding: 72px 0 0; border-radius: 0; background: none; }
+  .section#apply .apply { padding: 14px 14px 18px; border-radius: 26px; background: var(--paper); }
   .section#apply .form { display: none; }
   .apply__side { gap: 0; text-align: center; }
-  .apply__photo { display: block; order: -1; margin: 0; aspect-ratio: 4 / 3; border-radius: 22px; }
+  .apply__photo { display: block; order: -1; margin: 0; aspect-ratio: 4 / 3; border-radius: 18px; }
   .apply__photo img { object-position: 48% 60%; transform: scale(1.12); transform-origin: 48% 62%; }
-  .apply__side .h-l { margin-top: 28px; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 9.4vw, 40px); line-height: 1.05; letter-spacing: -.02em; }
-  .apply__side .mk { display: block; background: none; color: inherit; padding: 0; }
-  .apply__side .muted { margin: 16px auto 0; padding: 0 12px; font-size: 16px; line-height: 1.45; color: #fff; text-wrap: balance; }
-  .apply__open { display: flex; align-items: center; justify-content: center; min-height: 64px; margin: 24px 8px 12px; background: #fff; color: var(--ink); font-size: 19px; }
+  .apply__side .h-l { margin-top: 26px; }
+  .apply__side .muted { margin: 14px auto 0; padding: 0 8px; font-size: 16px; line-height: 1.45; text-wrap: balance; }
+  .apply__open { display: flex; min-height: 54px; margin-top: 22px; background: var(--sandstone-deep); font-size: 16px; }
+  .apply__open:hover { background: #a63c0b; }
+  .footer { margin-top: 56px; }
+}
+
+/* меню на телефоне: фон темнеет, страница под ним не прокручивается */
+.menu-shade { position: fixed; z-index: 49; inset: -120px 0; background: rgba(14, 18, 14, .6); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+@media (max-width: 980px) {
+  html.menu-open { overflow: hidden; }
+  .menu-open .menu-shade { opacity: 1; visibility: visible; }
+  .header.is-open { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow-y: auto; overscroll-behavior: contain; background: #f7f6f1; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .5); }
+  .header.is-open .menu a:not(.btn) { display: flex; align-items: center; min-height: 48px; padding: 0 4px; }
+  .header.is-open .menu .btn { justify-content: center; text-align: center; border-bottom: 0; }
+}
+/* меню появляется сразу непрозрачным, а не проступает сквозь текст */
+@media (max-width: 980px) { .header.is-open { transition: transform .5s var(--ease); } .header.is-open .header__cta { transition: none; } }
+/* телефон: мелкие ссылки легче нажимать */
+@media (max-width: 640px) {
+  .footer__cols a { margin-bottom: 0; padding: 9px 0; }
+  .footer__cols b { margin-bottom: 4px; }
+  .footer__bottom a, .hero .link { padding-block: 10px; }
+  .ab__path a:not(.ab__inline) { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; }
+}
+/* окно записи на телефоне: кнопка отправки видна без прокрутки */
+@media (max-width: 640px) {
+  .modal--ask .modal__box { gap: 11px; padding: 20px 18px; }
+  .ask__head img { display: none; }
+  .ask__head p { margin-top: 2px; }
+  .modal--ask .ask__row { gap: 11px; }
+  .modal--ask .field { gap: 4px; }
+  .modal--ask .field input, .modal--ask .field select, .modal--ask .field textarea { padding: 10px 14px; }
+  .modal--ask .field textarea { min-height: 72px; }
 }

@@ -206,10 +206,10 @@
   }
 
   /* ---------------- «Поехали»: проезд по дороге ---------------- */
-  var driving = false, driveDone = false, driveTimer;
+  var driving = false, driveDone = false, driveTimer, fadeId = 0;
   function fadeAudio(to, ms, cb) {
-    var from = audio.volume, s = performance.now();
-    (function f(now) { var t = Math.min(1, (now - s) / ms); audio.volume = from + (to - from) * t; if (t < 1) requestAnimationFrame(f); else if (cb) cb(); })(s);
+    var from = audio.volume, s = performance.now(), id = ++fadeId;
+    (function f(now) { if (id !== fadeId) return; var t = Math.max(0, Math.min(1, (now - s) / ms)); audio.volume = from + (to - from) * t; if (t < 1) requestAnimationFrame(f); else if (cb) cb(); })(s);
   }
   function startDrive(withSound) {
     if (driving || driveDone) return;
@@ -219,14 +219,24 @@
     video.playbackRate = 1.15;
     var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
     if (withSound) { audio.volume = 0; var ap = audio.play(); if (ap && ap.catch) ap.catch(function () {}); fadeAudio(0.7, 1500); }
-    driveTimer = setTimeout(function () { finishDrive(true); }, reduceMotion ? 0 : 6500);
+    driveTimer = setTimeout(function () { finishDrive(true, true); }, reduceMotion ? 0 : 6500);
   }
-  function finishDrive(scroll) {
+  // Мелодия сама стихает к 15-й секунде: это записано в файле, поэтому работает и на айфоне, где сайт не может менять громкость.
+  // Если проезд пропустили раньше, убавляем громкость, а на айфоне переходим на тот же такт в затихающей части.
+  var LOOP = 8.276;
+  function easeAudio() {
+    if (audio.paused) return;
+    var was = audio.volume; audio.volume = 0.5;
+    var canFade = Math.abs(audio.volume - 0.5) < 0.01; audio.volume = was;
+    if (canFade) fadeAudio(0, 3000, function () { audio.pause(); });
+    else if (audio.currentTime < LOOP - 1) { try { audio.currentTime += LOOP; } catch (e) {} }
+  }
+  function finishDrive(scroll, natural) {
     if (driveDone) return; driveDone = true; driving = false;
     clearTimeout(driveTimer);
     hero.classList.remove('is-driving'); hero.classList.add('is-done'); document.body.classList.remove('is-driving');
     if (scroll) goMain();
-    if (!audio.paused) setTimeout(function () { fadeAudio(0, 2500, function () { audio.pause(); }); }, 1500);
+    if (!natural) easeAudio();
   }
   // переезд в основной экран: бумага закрывает видео пятнами, под ней уже следующий блок
   function goMain() {
@@ -257,11 +267,18 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   var burger = $('#burger');
-  burger.addEventListener('click', function () {
-    var open = header.classList.toggle('is-open');
+  function setMenu(open) {
+    header.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  $$('#menu a').forEach(function (a) { a.addEventListener('click', function () { header.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); }); });
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Меню');
+  }
+  burger.addEventListener('click', function () { setMenu(!header.classList.contains('is-open')); });
+  // меню закрывается по ссылке, по нажатию на затемнённый фон и по Escape
+  $$('#header a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  $('#menuShade').addEventListener('click', function () { setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('is-open')) { setMenu(false); burger.focus(); } });
+  window.matchMedia('(min-width: 981px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
 
   /* ---------------- Маршрут поверх фото прорисовывается, когда виден ---------------- */
   var roadBlock = $('#road');
