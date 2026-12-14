@@ -63,6 +63,16 @@
   ).forEach(function (src) { var el = document.createElement('source'); el.src = src[0]; el.type = src[1]; video.appendChild(el); });
   video.load();
 
+  /* ---------------- Цвет полосок вокруг страницы на телефоне: в тон тому, что сейчас на экране ---------------- */
+  var phone = window.matchMedia('(max-width: 900px)').matches, themeMeta = $('meta[name="theme-color"]'), revealed = false;
+  function tint() {
+    if (!revealed) return;
+    var atHero = window.scrollY <= hero.offsetHeight - 80;
+    if (atHero === document.body.classList.contains('at-hero')) return;
+    document.body.classList.toggle('at-hero', atHero);
+    themeMeta.content = getComputedStyle(document.body).backgroundColor;
+  }
+
   /* ---------------- Пятна: экран «прожигается» неровными кляксами ---------------- */
   function makeBlobs(w, h) {
     var cell = Math.max(160, Math.min(w, h) / 3.5), blobs = [];
@@ -117,10 +127,10 @@
   var roadLen = road.getTotalLength();
   road.style.strokeDasharray = roadLen; road.style.strokeDashoffset = roadLen;
   var notes = [
-    'Rocklands — один из главных боулдеринговых районов мира.',
-    'В июне–августе в ЮАР зима: днём на солнце тепло, ночью холодно.',
-    'Ночью в Седерберге хорошо видно Млечный путь.',
-    'Песчаник после дождя мокрый и хрупкий — в такие дни не лазаем.'
+    'Rocklands\u00a0— один из\u00a0главных боулдеринговых районов мира.',
+    'В\u00a0июне–августе в\u00a0ЮАР зима: днём на\u00a0солнце тепло, ночью холодно.',
+    'Ночью в\u00a0Седерберге хорошо видно Млечный путь.',
+    'Песчаник после дождя мокрый и хрупкий\u00a0— в\u00a0такие дни не\u00a0лазаем.'
   ];
   var noteEl = $('#loaderNote'), noteI = 0;
   var noteTimer = setInterval(function () {
@@ -136,6 +146,8 @@
     drawTopo(lcs.ctx, lcs.w, lcs.h, { seed: 11, color: '23,26,22', alpha: 0.06, scale: 320 });
   }
   paintPaper();
+  function pinLoader() { if (phone) loader.style.top = window.scrollY + 'px'; }
+  pinLoader(); window.addEventListener('scroll', pinLoader, { passive: true });
 
   var parts = { fonts: 0, poster: 0, video: 0 };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { parts.fonts = 1; }); else parts.fonts = 1;
@@ -170,11 +182,12 @@
   function revealSite() {
     if (loaderDone) return; loaderDone = true;
     loader.classList.add('is-done');
+    revealed = true; tint();
     if (reduceMotion) { finishLoader(); return; }
     setTimeout(function () { blobAnim(lcs.ctx, lcs.w, lcs.h, 'burn', 1500, finishLoader); }, 450);
     setTimeout(function () { hero.classList.add('is-in'); }, 700);
   }
-  function finishLoader() { loader.remove(); document.body.classList.remove('is-locked'); hero.classList.add('is-in'); }
+  function finishLoader() { window.removeEventListener('scroll', pinLoader); loader.remove(); document.body.classList.remove('is-locked'); hero.classList.add('is-in'); }
 
   /* ---------------- Первый экран реагирует на мышь ---------------- */
   if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -221,10 +234,13 @@
     if (reduceMotion) { target.scrollIntoView(); return; }
     var cv = document.createElement('canvas');
     cv.className = 'wipe'; document.body.appendChild(cv);
+    function pin() { if (phone) cv.style.top = window.scrollY + 'px'; }
+    pin(); window.addEventListener('scroll', pin, { passive: true });
     var c = sizeCanvas(cv);
     blobAnim(c.ctx, c.w, c.h, 'cover', 1100, function () {
       window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
-      setTimeout(function () { blobAnim(c.ctx, c.w, c.h, 'burn', 1300, function () { cv.remove(); }); }, 150);
+      pin();
+      setTimeout(function () { blobAnim(c.ctx, c.w, c.h, 'burn', 1300, function () { window.removeEventListener('scroll', pin); cv.remove(); }); }, 150);
     });
   }
   $('#goSound').addEventListener('click', function () { startDrive(true); });
@@ -234,6 +250,7 @@
 
   /* ---------------- Шапка и меню ---------------- */
   function onScroll() {
+    tint();
     header.classList.toggle('is-solid', window.scrollY > hero.offsetHeight - 80);
     if (driving && window.scrollY > hero.offsetHeight * 0.3) finishDrive(false);
   }
@@ -496,6 +513,14 @@
       if (!reduceMotion && visible && !hover && !pRock.hidden && !narrow.matches) timer = setTimeout(function () { go(cur + 1); }, time);
     }
     steps.forEach(function (s, k) { s.querySelector('button').addEventListener('click', function () { go(k); }); });
+    // на телефоне под текст шага сразу отведено место по самому длинному: при переключении ничего не прыгает
+    function fitText() {
+      var max = 0;
+      steps.forEach(function (s) { max = Math.max(max, s.querySelector('.tl__text').scrollHeight); });
+      if (max) dy.style.setProperty('--tl-text', max + 'px');
+    }
+    fitText(); window.addEventListener('resize', fitText);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitText);
     pRock.addEventListener('mouseenter', function () { hover = true; dy.classList.add('is-paused'); clearTimeout(timer); });
     pRock.addEventListener('mouseleave', function () { hover = false; dy.classList.remove('is-paused'); go(cur); });
     if ('IntersectionObserver' in window) {

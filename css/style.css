@@ -1083,13 +1083,6 @@ p, li, blockquote { text-wrap: pretty; }
 .ws p span { display: block; text-wrap: balance; }
 .ws p span + span { margin-top: .3em; }
 
-/* первый экран на телефоне: вся высота, даже когда адресная строка браузера прячется */
-@media (max-width: 900px) {
-  .hero { width: 100%; height: 100vh; height: 100lvh; }
-  .hero__content { bottom: auto; height: 100vh; height: 100svh; }
-  .hero__skip { bottom: calc(22px + 100lvh - 100svh); }
-  html:has(dialog[open]) { overflow: hidden; }
-}
 /* загрузка: слоган помещается в ширину телефона */
 @media (max-width: 520px) { .loader__tag { font-size: 7.4vw; } }
 
@@ -1147,3 +1140,74 @@ p, li, blockquote { text-wrap: pretty; }
 }
 @keyframes coach-drop { from { opacity: 0; transform: translateY(-24px); } }
 @media (prefers-reduced-motion: reduce) { .coach.is-picked { animation: none; } }
+
+/* страница политики конфиденциальности */
+.pp { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; font-size: 17px; line-height: 1.6; }
+.pp__back { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; }
+.pp__back:hover { text-decoration: underline; }
+.pp h1 { margin: 20px 0 0; font-weight: 500; font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -.035em; }
+.pp__date { margin: 14px 0 0; font-size: 15px; color: var(--ink-muted); }
+.pp h2 { margin: 40px 0 0; font-weight: 500; font-size: 22px; line-height: 1.25; letter-spacing: -.02em; }
+.pp p:not(.pp__date) { margin: 12px 0 0; }
+.pp ul { margin: 12px 0 0; padding-left: 22px; list-style: disc; }
+.pp li { padding: 2px 0; }
+@media (max-width: 380px) { .pp h1 { font-size: 26px; } }
+
+/* телефон: заставка, первый экран и переход заходят под кнопки браузера до самого края */
+@media (max-width: 900px) {
+  :root { --full: calc(100vh + 60px); --seen: 100vh; }
+  @supports (height: 100lvh) { :root { --full: calc(100lvh + 60px); --seen: 100svh; } }
+  .hero { width: 100%; height: var(--full); }
+  .hero__content { bottom: auto; height: var(--seen); }
+  .hero__skip { bottom: calc(22px + var(--full) - var(--seen)); }
+  .loader { position: absolute; inset: 0 0 auto; height: var(--full); padding-bottom: calc(var(--full) - var(--seen)); }
+  .loader__note { bottom: calc(max(28px, 6vh) + var(--full) - var(--seen)); }
+  .wipe { position: absolute; inset: 0 0 auto; height: var(--full); }
+  html:has(dialog[open]) { overflow: hidden; }
+  main { background: var(--mist); isolation: isolate; }
+  body.is-locked { background: #f5f6f2; }
+  body.at-hero { background: #666d74; }
+}
+@media (max-width: 640px) { main { background: #e9e4d8; } }
+
+/* «Как проходит выезд» на телефоне: переключатель, фото, четыре шага и текст помещаются в один экран */
+@media (max-width: 640px) {
+  .dy { --tl-text: 190px; }
+  .dy__switch { margin-top: 28px; background: #dbd5c6; }
+  .dy__panel { margin-top: 12px; }
+  .dy__rock { gap: 12px; }
+  .tl__pics { aspect-ratio: auto; max-height: none; height: clamp(130px, calc(var(--seen) - 250px - var(--tl-text)), 340px); }
+  .tl__sun { top: 14px; right: 14px; width: 32px; height: 32px; }
+  .tl { grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: start; gap: 6px; height: calc(86px + var(--tl-text)); }
+  .tl::before { display: none; }
+  .tl__step button { position: static; display: block; padding: 0; overflow: visible; border-radius: 999px; }
+  .tl__step.is-active button { background: none; box-shadow: none; }
+  .tl__time { width: 100%; height: 44px; margin: 0; background: var(--paper); box-shadow: none; font-size: 14px; }
+  .tl__step.is-active .tl__time { box-shadow: none; background: var(--sandstone-deep); }
+  .tl__step b, .tl__text { grid-area: auto; position: absolute; left: 0; right: 0; visibility: hidden; opacity: 0; transition: opacity .35s; }
+  .tl__step b { top: 56px; font-size: 20px; line-height: 26px; }
+  .tl__text { top: 84px; margin: 0; max-height: none; font-size: 15px; line-height: 1.4; }
+  .tl__step.is-active b, .tl__step.is-active .tl__text { visibility: visible; opacity: 1; max-height: none; }
+
+  /* день отдыха: карточки встают с отступом от края */
+  .dy__rest, .cards { scroll-padding-inline: 16px; }
+  .rd { display: flex; flex-direction: column; }
+  .rd__img { aspect-ratio: auto; height: clamp(170px, calc(var(--seen) - 350px), 380px); flex: none; }
+}
+@media (max-width: 350px) { .header__cta { padding: 0 11px; font-size: 13px; } .header__in { gap: 6px; } }
+
+/* запись на телефоне: короткая яркая карточка, форма открывается в окне */
+.apply__open { display: none; }
+@media (max-width: 640px) {
+  .section#apply { padding: 8px; background: var(--sandstone-deep); color: #fff; }
+  .section#apply .wrap { padding: 0; }
+  .section#apply .apply { padding: 0; background: none; border-radius: 0; }
+  .section#apply .form { display: none; }
+  .apply__side { gap: 0; text-align: center; }
+  .apply__photo { display: block; order: -1; margin: 0; aspect-ratio: 4 / 3; border-radius: 22px; }
+  .apply__photo img { object-position: 48% 60%; transform: scale(1.12); transform-origin: 48% 62%; }
+  .apply__side .h-l { margin-top: 28px; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 9.4vw, 40px); line-height: 1.05; letter-spacing: -.02em; }
+  .apply__side .mk { display: block; background: none; color: inherit; padding: 0; }
+  .apply__side .muted { margin: 16px auto 0; padding: 0 12px; font-size: 16px; line-height: 1.45; color: #fff; text-wrap: balance; }
+  .apply__open { display: flex; align-items: center; justify-content: center; min-height: 64px; margin: 24px 8px 12px; background: #fff; color: var(--ink); font-size: 19px; }
+}
