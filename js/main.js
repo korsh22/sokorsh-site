@@ -314,7 +314,17 @@
     if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
   }
   function closeModal(d) { if (d.open) { if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); } }
-  $$('[data-open]').forEach(function (b) { b.addEventListener('click', function () { openModal(b.dataset.open); }); });
+  // темы в окне вопроса: подставляют готовый текст, но не стирают написанное человеком
+  var askTopics = $$('.ask__topics button'), askText = $('#q-text');
+  function pickTopic(key) {
+    var auto = !askText.value.trim() || askTopics.some(function (t) { return t.dataset.text && t.dataset.text === askText.value; });
+    askTopics.forEach(function (t) {
+      var on = t.dataset.q === key; t.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on && auto) askText.value = t.dataset.text;
+    });
+  }
+  askTopics.forEach(function (t) { t.addEventListener('click', function () { pickTopic(t.dataset.q); askText.focus(); askText.setSelectionRange(askText.value.length, askText.value.length); }); });
+  $$('[data-open]').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.topic) pickTopic(b.dataset.topic); openModal(b.dataset.open); }); });
   $$('dialog.modal').forEach(function (d) {
     d.addEventListener('click', function (e) { if (e.target === d) closeModal(d); });
     $$('[data-close]', d).forEach(function (c) { c.addEventListener('click', function () { closeModal(d); }); });
@@ -404,16 +414,18 @@
     tRock.addEventListener('click', function () { setTab(false); });
     tRest.addEventListener('click', function () { setTab(true); });
 
-    var steps = $$('.tl__step', dy), pics = $$('.tl__pics img', dy), box = $('.tl__pics', dy), cur = 0, timer = null, TIME = 4500, visible = false, hover = false;
-    dy.style.setProperty('--tl-time', TIME + 'ms');
+    var steps = $$('.tl__step', dy), pics = $$('.tl__pics img', dy), box = $('.tl__pics', dy), cur = 0, timer = null, visible = false, hover = false;
+    var narrow = window.matchMedia('(max-width: 900px)'); // на телефоне шаги переключаются только нажатием, чтобы страница не прыгала
+    function readTime(step) { return Math.max(4500, step.querySelector('.tl__text').textContent.length * 55); } // чем длиннее текст, тем дольше показ
     function go(i) {
       cur = (i + steps.length) % steps.length;
       steps.forEach(function (s, k) { s.classList.toggle('is-active', k === cur); });
       pics.forEach(function (p, k) { p.classList.toggle('is-active', k === cur); });
       box.setAttribute('data-pic', cur);
+      var time = readTime(steps[cur]); dy.style.setProperty('--tl-time', time + 'ms');
       var bar = steps[cur].querySelector('.tl__bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
       clearTimeout(timer);
-      if (!reduceMotion && visible && !hover && !pRock.hidden) timer = setTimeout(function () { go(cur + 1); }, TIME);
+      if (!reduceMotion && visible && !hover && !pRock.hidden && !narrow.matches) timer = setTimeout(function () { go(cur + 1); }, time);
     }
     steps.forEach(function (s, k) { s.querySelector('button').addEventListener('click', function () { go(k); }); });
     pRock.addEventListener('mouseenter', function () { hover = true; dy.classList.add('is-paused'); clearTimeout(timer); });

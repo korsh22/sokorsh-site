@@ -9,7 +9,7 @@
   <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/video/hero-poster.webp" as="image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%23e2561e%22/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=20261214c">
+  <link rel="stylesheet" href="css/style.css?v=20261214p">
 </head>
 <body class="is-locked">
 
@@ -39,7 +39,7 @@
     <nav aria-label="Разделы">
       <a href="#trips">Выезды</a>
       <a href="#about">Обо мне</a>
-      <a href="#days">Как проходят дни</a>
+      <a href="#days">Как проходит выезд</a>
     </nav>
     <a class="logo" href="#top" aria-label="SoKorsh — наверх"><span class="so">So</span><span class="swap" aria-hidden="true"><span class="swap__w"><i style="--i:0">K</i><i style="--i:1">o</i><i style="--i:2">r</i><i style="--i:3">s</i><i style="--i:4">h</i></span><span class="swap__w swap__w--b"><i style="--i:0">C</i><i style="--i:1">l</i><i style="--i:2">i</i><i style="--i:3">m</i><i style="--i:4">b</i></span></span></a>
     <nav class="header__right" aria-label="Ещё разделы">
@@ -53,7 +53,7 @@
     <a href="#trips">Выезды</a>
     <a href="#about">Обо мне</a>
     <a href="#how">Что входит</a>
-    <a href="#days">Как проходят дни</a>
+    <a href="#days">Как проходит выезд</a>
     <a href="#faq">Вопросы</a>
     <a href="#steps">Как записаться</a>
     <a class="btn" href="#apply">Записаться</a>
@@ -126,7 +126,6 @@
         <div class="trip__body">
           <div class="trip__place">Rocklands · тренер Костя Гнедаш</div>
           <div class="trip__dates">18 июня — 4 июля</div>
-          <p class="trip__desc">Скалы Rocklands, океан, сафари и вечера всей компанией.</p>
           <div class="trip__cta"><div><a class="btn btn--line-light" href="#apply" data-trip="rocklands-june">Хочу поехать</a></div></div>
         </div>
       </article>
@@ -134,19 +133,17 @@
         <img src="assets/img/rocklands-boulder-900.webp" alt="Валун Rocklands под облачным небом" loading="lazy">
         <span class="trip__pill">17 дней · до 8 человек</span>
         <div class="trip__body">
-          <div class="trip__place">Rocklands · тренер Полина</div>
+          <div class="trip__place">Rocklands · тренер Полина Иванова</div>
           <div class="trip__dates">30 июля — 15 августа</div>
-          <p class="trip__desc">Проекты на скалах, дни у океана и вечера всей компанией.</p>
           <div class="trip__cta"><div><a class="btn btn--line-light" href="#apply" data-trip="rocklands-july">Хочу поехать</a></div></div>
         </div>
       </article>
       <article class="trip trip--ask">
         <img src="assets/img/night-boulder-900.webp" alt="Ночной боулдеринг при свете фонарей" loading="lazy">
-        <span class="trip__pill">Вопрос</span>
         <div class="trip__body">
-          <div class="trip__dates trip__dates--sm">Не знаешь, какой выезд твой?</div>
-          <p class="trip__desc">Напиши — честно расскажу, подойдёт ли он тебе по уровню, датам и настроению.</p>
-          <div class="trip__cta"><div><button class="btn" type="button" data-open="ask">Задать вопрос</button></div></div>
+          <div class="trip__dates trip__dates--sm">Не знаешь, как выбрать даты?</div>
+          <p class="trip__desc">Пиши мне, и я всё подробно расскажу!</p>
+          <div class="trip__cta"><div><button class="btn" type="button" data-open="ask" data-topic="dates">Задать вопрос</button></div></div>
         </div>
       </article>
     </div>
@@ -158,17 +155,17 @@
   <div class="wrap inc" id="road">
     <div class="inc__aside">
       <h2 class="h-l">Что я беру <mark class="mk">на себя</mark></h2>
-      <p class="inc__sub">Ты лазаешь, отдыхаешь и знакомишься с людьми. Всё остальное — на мне.</p>
+      <p class="inc__sub">Ты отдыхаешь, наслаждаешься отпуском, активно лазаешь и наблюдаешь за своим прогрессом, а я забочусь о том, чтобы всё было организовано вовремя и без лишних неудобств.</p>
       <figure class="inc__photo"><img src="assets/img/red-on-rock-1000.webp" srcset="assets/img/red-on-rock-1000.webp 1000w, assets/img/red-on-rock-2000.webp 2000w" sizes="(max-width: 900px) 100vw, 40vw" alt="Девушка в красной футболке стоит на вершине оранжевого валуна" loading="lazy"></figure>
     </div>
     <ol class="inc__list">
-        <li class="tk"><span class="tk__n">01</span><h3>Жильё и машины</h3><p>Бронирую дома в Кейптауне и в Rocklands и машины на всю поездку.</p></li>
-        <li class="tk"><span class="tk__n">02</span><h3>Все передвижения</h3><p>Из аэропорта, до секторов, к океану и обратно.</p></li>
-        <li class="tk"><span class="tk__n">03</span><h3>Тренировки и страховка</h3><p>Тренер едет с группой: до поездки составит план, на месте поможет с проектами. Страховка входит в стоимость.</p></li>
-        <li class="tk"><span class="tk__n">04</span><h3>Дни отдыха</h3><p>Поездки по окрестностям: океан, сафари, винодельни, Кейптаун. Или можно остаться дома и выспаться.</p></li>
-        <li class="tk"><span class="tk__n">05</span><h3>Завтраки</h3><p>Готовлю завтраки в дни, когда мы не завтракаем дома.</p></li>
-        <li class="tk"><span class="tk__n">06</span><h3>Вечера</h3><p>Ужины, костёр и вечерние развлечения — чтобы после скал было тепло и весело.</p></li>
-        <li class="tk"><span class="tk__n">07</span><h3>Забота и комфорт</h3><p>Слежу, чтобы каждому было удобно и спокойно — с первого дня до вылета домой.</p></li>
+        <li class="tk"><span class="tk__n">01</span><h3>Жильё и машины</h3><p>Занимаюсь бронью жилья в Rocklands, а также безумно красивого домика в Кейптауне. Ещё у нас будут машины с хорошей вместимостью для необходимых вещей и крэшпэдов, и, конечно же, будет пикап!</p></li>
+        <li class="tk"><span class="tk__n">02</span><h3>Все передвижения</h3><p>Встречаем всех в аэропорту в день прилёта и провожаем в день вылета! Все передвижения по ЮАР берём на себя.</p></li>
+        <li class="tk"><span class="tk__n">03</span><h3>Тренировки и страховка</h3><p>Ещё до поездки тренер помогает составить план тренировок и выбрать проекты. С выбором проектов поможет нам личный гайд! Страховка на время поездки уже включена в стоимость.</p></li>
+        <li class="tk"><span class="tk__n">04</span><h3>Дни отдыха</h3><p>Поездки по окрестностям: океан, сафари, винодельни, Кейптаун. Или можно просто остаться дома и отдыхать&nbsp;🙂</p></li>
+        <li class="tk"><span class="tk__n">05</span><h3>Завтраки</h3><p>Готовлю завтраки в дни, когда мы не завтракаем дома. Меню подбираем под общие пожелания.</p></li>
+        <li class="tk"><span class="tk__n">06</span><h3>Вечерний досуг</h3><p>Ужины, дегустация вина, настолки, обсуждение проектов и планов.</p></li>
+        <li class="tk"><span class="tk__n">07</span><h3>Забота и комфорт</h3><p>Слежу за тем, чтобы всем было комфортно и уютно. Ваши позитивные эмоции на первом месте!&nbsp;🙂</p></li>
     </ol>
   </div>
 </section>
@@ -177,15 +174,15 @@
 <section class="section" id="prep">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="h-l">Подготовка начинается <mark class="mk">дома</mark></h2>
-      <p class="muted pg-lead">На скалолазных выездах ещё до вылета ты знаешь, какие трассы хочешь пролезть и как к ним готовиться. Вот что ты получаешь сразу после записи.</p>
+      <h2 class="h-l">Подготовка начинается ещё <mark class="mk">до выезда!</mark></h2>
+      <p class="muted pg-lead">На наших выездах ещё до поездки ты знаешь, какие трассы хочешь пролезть и как к ним готовиться!</p>
     </div>
 
     <div class="gd" id="guide">
       <div class="gd__info">
         <span class="gd__tag">доступ для участников</span>
         <h3 class="gd__title">Гайд по Rocklands</h3>
-        <p class="gd__sub">Всё о районе в одном месте — открываешь с телефона дома, в самолёте и на скалах.</p>
+        <p class="gd__sub">Вся информация в одном месте — открываешь с телефона дома, в самолёте и на скалах. Правда, нужен доступ в интернет&nbsp;🙂</p>
         <div class="gd__tabs" role="tablist" aria-label="Что внутри гайда">
           <button class="gd__tab is-active" type="button" role="tab" aria-selected="true" data-screen="0"><b>Лучшие трассы</b><span>с фильтром по уровню и предпочтениям</span><i></i></button>
           <button class="gd__tab" type="button" role="tab" aria-selected="false" data-screen="1"><b>Видео пролаза</b><span>к каждой трассе — можно заранее выбрать себе проекты</span><i></i></button>
@@ -213,7 +210,7 @@
               <div class="vd__save"><span>♡</span> В мои проекты</div>
             </div>
             <div class="ps ps--check">
-              <div class="ps__bar"><b>Сборы</b><span>5 из 7</span></div>
+              <div class="ps__bar"><b>Сборы</b><span>6 из 7</span></div>
               <ul class="ck">
                 <li>Скальники</li><li>Магнезия и мешочек</li><li>Пластырь и тейп</li><li>Налобный фонарик</li><li>Тёплая кофта на вечер</li><li>Солнцезащитный крем</li><li>Щётка для зацепов</li>
               </ul>
@@ -222,7 +219,7 @@
               <div class="ps__bar"><b>Новости</b><span>группа</span></div>
               <div class="ps-msg"><b>Соня</b>Добавила в гайд новые видео 🎬</div>
               <div class="ps-msg"><b>Соня</b>Обновила чек-лист сборов ✓</div>
-              <div class="ps-msg"><b>Соня</b>В воскресенье созвон всей группой — знакомимся!</div>
+              <div class="ps-msg"><b>Соня</b>Ночью в Rocklands холодно, берите тёплые вещи 🧣</div>
             </div>
           </div>
         </div>
@@ -241,7 +238,7 @@
             <div class="qz"><small>Тренировок в неделю</small><span><i style="--w:45%"></i></span></div>
             <div class="qz"><small>Как самочувствие</small><span><i style="--w:80%"></i></span></div>
           </div>
-          <b class="pl__n">01</b><h4>Опрос</h4><p>Перед поездкой я соберу у всех ответы про уровень лазания и состояние.</p>
+          <b class="pl__n">01</b><h4>Опрос</h4><p>Перед поездкой попрошу всех пройти небольшой опрос, чтобы оценить уровень лазания, ожидания и общее состояние тела.</p>
         </li>
         <li class="pl__step">
           <div class="pl__vis pl__vis--plan">
@@ -251,7 +248,7 @@
         </li>
         <li class="pl__step">
           <div class="pl__vis pl__vis--rock"><img src="assets/img/hands-crimp-1000.webp" alt="" loading="lazy"><span class="pin">ты здесь</span></div>
-          <b class="pl__n">03</b><h4>Rocklands</h4><p>Ты приезжаешь подготовленным и знаешь, над чем работать на скалах.</p>
+          <b class="pl__n">03</b><h4>Rocklands</h4><p>Ты заранее готов к поездке и знаешь, какие проекты тебе интересны. Это очень важно перед поездкой в Rocklands, потому что количество трасс, которое там есть, невозможно представить! Глаза сразу же разбегаются.</p>
         </li>
       </ol>
     </div>
@@ -270,8 +267,8 @@
 <section class="section" id="days">
   <div class="wrap dy">
     <div class="sec-head">
-      <h2 class="h-l">Как проходят <mark class="mk">дни</mark></h2>
-      <p class="muted pg-lead">Мы чередуем дни на скалах и дни отдыха и подстраиваемся под погоду и под то, как чувствует себя группа. Здесь никто никого не гонит.</p>
+      <h2 class="h-l">Как проходит <mark class="mk">выезд?</mark></h2>
+      <p class="muted pg-lead">Мы чередуем дни на скалах и дни отдыха, подстраиваемся под погоду и под то, как чувствует себя каждый в группе. В первую очередь мы едем получить удовольствие от поездки на другой конец света, а не травмировать себя на безумном проекте.</p>
     </div>
 
     <div class="dy__switch" role="tablist" aria-label="Тип дня">
@@ -282,10 +279,10 @@
 
     <div class="dy__panel dy__rock is-active" id="dyRock" role="tabpanel" aria-labelledby="dyTabRock">
       <ol class="tl">
-        <li class="tl__step is-active" data-pic="0"><button type="button"><span class="tl__time">Утро</span><b>Едем на скалы</b><span class="tl__text">Едем в один из районов Rocklands и разминаемся.</span><i class="tl__bar"></i></button></li>
-        <li class="tl__step" data-pic="1"><button type="button"><span class="tl__time">День</span><b>Выбираем проекты</b><span class="tl__text">Пробуем разные линии и выбираем проекты. Тренер помогает с техникой и бетой.</span><i class="tl__bar"></i></button></li>
-        <li class="tl__step" data-pic="2"><button type="button"><span class="tl__time">Закат</span><b>Лазаем с фонарями</b><span class="tl__text">Иногда остаёмся на скалах после заката.</span><i class="tl__bar"></i></button></li>
-        <li class="tl__step" data-pic="3"><button type="button"><span class="tl__time">Вечер</span><b>Ужин всей группой</b><span class="tl__text">Вечером ужинаем всей группой.</span><i class="tl__bar"></i></button></li>
+        <li class="tl__step is-active" data-pic="0"><button type="button"><span class="tl__time">Утро</span><b>Едем на скалы</b><span class="tl__text">Завтракаем, собираем вещи на скалы и выдвигаемся в выбранный нами сектор.</span><i class="tl__bar"></i></button></li>
+        <li class="tl__step" data-pic="1"><button type="button"><span class="tl__time">День</span><b>Работаем над проектами</b><span class="tl__text">Разминаемся на лёгких трассах, работаем над проектами. Тренер помогает с техникой и даёт рекомендации. Важно понимать, что тренер должен уделить внимание каждому, и не надо расстраиваться, если он не смог провести с тобой весь день. Я также буду стараться помочь и дать свои рекомендации там, где они уместны. Обед или перекус берём с собой на скалы.</span><i class="tl__bar"></i></button></li>
+        <li class="tl__step" data-pic="2"><button type="button"><span class="tl__time">Вечер</span><b>Лазаем с прожекторами</b><span class="tl__text">При желании лазаем после заката с прожекторами. Такой опыт невозможно забыть, потому что у лазания вечером совершенно другой вайб!</span><i class="tl__bar"></i></button></li>
+        <li class="tl__step" data-pic="3"><button type="button"><span class="tl__time">После</span><b>Ужин всей группой</b><span class="tl__text">Ужинаем в ресторане или дома, восстанавливаемся.</span><i class="tl__bar"></i></button></li>
       </ol>
       <div class="tl__pics" aria-hidden="true">
         <img class="is-active" src="assets/img/wall-climb-900.webp" alt="" loading="lazy">
@@ -312,20 +309,20 @@
   <div class="wrap why-slider__in">
     <div class="why-slider__slides" id="whySlides" aria-live="polite">
       <article class="ws is-active" id="ws-1" role="group" aria-roledescription="слайд" aria-label="1 из 4">
-        <h3>Люди рядом</h3>
-        <p>Ужины за одним длинным столом и разговоры до ночи. В какой-то момент понимаешь, что ещё недавно все здесь были друг другу незнакомы.</p>
+        <h3>Новые знакомства и&nbsp;эмоции</h3>
+        <p>Ужины вместе и интересные разговоры до ночи. Возможность приобрести новых друзей!</p>
       </article>
       <article class="ws" id="ws-2" role="group" aria-roledescription="слайд" aria-label="2 из 4" hidden>
-        <h3>Свои проекты</h3>
-        <p>Rocklands — один из главных боулдеринговых районов мира. Оранжевый песчаник, линии под твой уровень и тренер рядом, когда не получается.</p>
+        <h3>Работа над проектами</h3>
+        <p>Rocklands — один из главных боулдеринговых районов мира. Оранжевый песчаник, интересные линии и поддержка в виде опытного тренера.</p>
       </article>
       <article class="ws" id="ws-3" role="group" aria-roledescription="слайд" aria-label="3 из 4" hidden>
-        <h3>Звёзды и тишина</h3>
-        <p>Вечером в Седерберге остаются только скалы, финбош и Млечный путь над головой. Телефон можно спокойно убрать.</p>
+        <h3>Звёздное небо</h3>
+        <p>Таких звёзд ты ещё не видел, это нечто невероятное. Забываешь про телефон, а в голове всё затихает, и становится очень спокойно&nbsp;🙂</p>
       </article>
       <article class="ws" id="ws-4" role="group" aria-roledescription="слайд" aria-label="4 из 4" hidden>
         <h3>Другой мир</h3>
-        <p>Океан, сафари, Кейптаун и закаты на пляже — ЮАР, которую не увидишь в обычном отпуске.</p>
+        <p>Океан, большая пятёрка, пингвины, невероятные закаты. ЮАР — мир наоборот!</p>
       </article>
     </div>
     <div class="why-slider__nav">
@@ -356,23 +353,17 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h-l">Кто едет <mark class="mk">с группой</mark></h2>
-      <p class="muted pg-lead">Тренер отвечает за скалы. Я — за всё остальное и за то, чтобы каждому в группе было хорошо.</p>
+      <p class="muted pg-lead">Тренер отвечает за учеников и помогает с проектами. Я отвечаю за атмосферу, комфорт и настроение.</p>
     </div>
     <div class="coaches">
       <article class="coach">
         <div class="coach__photo">
-          <img src="assets/img/coach-kostya.webp" alt="Костя Гнедаш, тренер июньского выезда" loading="lazy">
-          <span class="coach__dates">18 июня — 4 июля</span>
+          <img src="assets/img/coach-kostya.webp" alt="Костя Гнедаш, тренер июньского выезда" loading="lazy" style="object-position: 50% 10%">
         </div>
         <div class="coach__body">
-          <span class="coach__chip">Тренер · июнь</span>
+          <span class="coach__chip">18 июня — 4 июля</span>
           <h3 class="coach__name">Костя Гнедаш</h3>
-          <p class="coach__role">Отвечает за скалы на июньском выезде.</p>
-          <ul class="coach__facts">
-            <li>Составит тренировочный план до поездки</li>
-            <li>На скалах поможет с техникой и выбором проектов</li>
-            <li><span class="todo">опыт, любимые трассы, пара слов о себе</span></li>
-          </ul>
+          <p class="coach__about"><span class="todo">пара слов о себе: опыт, любимые трассы</span></p>
           <div class="coach__links">
             <a class="coach__link" href="#" aria-label="Написать Косте в Telegram">Telegram <span aria-hidden="true">↗</span></a>
             <a class="coach__link" href="#" aria-label="Instagram Кости">Instagram <span aria-hidden="true">↗</span></a>
@@ -383,17 +374,11 @@
       <article class="coach">
         <div class="coach__photo">
           <img src="assets/img/coach-polina.webp" alt="Полина Иванова, тренер августовского выезда" loading="lazy" style="object-position: 50% 20%">
-          <span class="coach__dates">30 июля — 15 августа</span>
         </div>
         <div class="coach__body">
-          <span class="coach__chip">Тренер · август</span>
+          <span class="coach__chip">30 июля — 15 августа</span>
           <h3 class="coach__name">Полина Иванова</h3>
-          <p class="coach__role">Отвечает за скалы на августовском выезде.</p>
-          <ul class="coach__facts">
-            <li>Составит тренировочный план до поездки</li>
-            <li>На скалах поможет с техникой и выбором проектов</li>
-            <li><span class="todo">опыт, любимые трассы, пара слов о себе</span></li>
-          </ul>
+          <p class="coach__about"><span class="todo">пара слов о себе: опыт, любимые трассы</span></p>
           <div class="coach__links">
             <a class="coach__link" href="#" aria-label="Написать Полине в Telegram">Telegram <span aria-hidden="true">↗</span></a>
             <a class="coach__link" href="#" aria-label="Instagram Полины">Instagram <span aria-hidden="true">↗</span></a>
@@ -405,22 +390,17 @@
     <article class="me">
       <div class="me__photo">
         <img src="assets/img/organizer-1000.webp" alt="Соня, организатор выездов" loading="lazy">
-        <span class="coach__dates">Оба выезда</span>
       </div>
       <div class="me__body">
-        <span class="coach__chip me__chip">Организатор · июнь и август</span>
+        <span class="coach__chip me__chip">Босс поездок</span>
         <h3 class="coach__name">Соня</h3>
-        <p class="me__role">Тренер отвечает за скалы, я — за всё остальное: жильё, машины, дни отдыха и атмосферу в группе.</p>
+        <p class="me__role">На всю поездку я ваш друг, который поддержит, поможет сориентироваться и направит в нужную сторону. И, конечно же, вкусно накормит&nbsp;🙂</p>
       </div>
       <div class="me__stats">
         <div class="me__stat"><b>2019</b><span>лазаю с этого года</span></div>
         <div class="me__stat"><b>7C</b><span>максимальная категория на боулдере</span></div>
       </div>
-      <ul class="me__facts">
-        <li><span aria-hidden="true">01</span>Готовлю вкусные завтраки</li>
-        <li><span aria-hidden="true">02</span>Создаю атмосферу</li>
-        <li><span aria-hidden="true">03</span>Люблю планировать каждый шаг</li>
-      </ul>
+      <p class="me__note">Люблю готовить вкусные завтраки и заряжать людей на пролазы. Организация — то, без чего я уже не могу представить свою жизнь. Психолог сказал, что мне надо отпустить контроль, но я предпочитаю использовать свою любовь к контролю в полезном русле!&nbsp;🙂</p>
     </article>
   </div>
 </section>
@@ -437,13 +417,16 @@
       <figure><img src="assets/img/pad-nap-1000.webp" alt="Девушка отдыхает на крэшпэде" loading="lazy"></figure>
     </div>
     <div class="faq">
-      <details><summary>Какая погода в ЮАР в июне–августе?</summary><p>В ЮАР в это время зима: днём на солнце тепло, ночью холодно, так что тёплые вещи обязательно.</p></details>
-      <details><summary>Сколько человек в группе?</summary><p>На скалолазных выездах — до 8 человек. <span class="todo">проверить на 2027</span></p></details>
-      <details><summary>Что входит в стоимость?</summary><p>Жильё в Кейптауне и в Rocklands, все переезды по ЮАР, тренировки на скалах и страховка на время поездки. Не входят авиабилеты, питание, личные расходы и отдельные экскурсии.</p></details>
-      <details><summary>Какой нужен уровень?</summary><p><span class="todo">с какой категории</span></p></details>
-      <details><summary>Нужна ли виза в ЮАР?</summary><p><span class="todo">ответ, проверить актуальность</span></p></details>
-      <details><summary>Безопасно ли в ЮАР?</summary><p><span class="todo">ответ</span></p></details>
-      <details><summary>Нужен ли свой крэшпэд?</summary><p><span class="todo">ответ</span></p></details>
+      <details><summary>Какая погода в ЮАР в июне–августе?</summary><p>В ЮАР в это время зима: днём на солнце тепло, ночью холодно, так что тёплые вещи обязательно нужно брать с собой! Июль — самый холодный месяц: днём от 15 до 25 градусов, а после захода солнца температура может снижаться до 0. Дома вечерами может быть прохладно.</p></details>
+      <details><summary>Сколько человек в группе?</summary><p>До 8 человек в группе, чтобы всем было комфортно и хватило внимания тренера.</p></details>
+      <details><summary>Что входит в стоимость?</summary><p>Большой дом на всех в Кейптауне и дом в Rocklands, все переезды по ЮАР, тренировки на скалах, страховка на время поездки, завтраки, тренировочный план и гайд по Rocklands, а также мерч, созданный специально для вашего выезда. Не входят авиабилеты, обеды и ужины, личные расходы и отдельные экскурсии.</p></details>
+      <details><summary>Какой нужен уровень?</summary><p>Ориентируемся на ребят от 6B до 7B+/7C. На тех, кому всё ещё нужна поддержка и помощь тренера.</p></details>
+      <details><summary>Нужна ли виза в ЮАР?</summary><p>Виза в ЮАР не нужна, так что будь осторожнее: может появиться желание остаться там навсегда&nbsp;🙂</p></details>
+      <details><summary>Безопасно ли в ЮАР?</summary><p>В ЮАР важно ехать со знающим человеком. Безопасность там зависит от времени суток, места и ситуации. Мы проинструктируем каждого и всегда будем рядом, чтобы помочь. Южная Африка — невероятное место, но, к сожалению, пока что с преступностью там есть проблемы, поэтому я изучила все районы и правила, которым надо следовать. Даже бабуинов могу отогнать!&nbsp;🙂</p></details>
+      <details><summary>Нужен ли свой крэшпэд?</summary><p>Крэшпэд можно взять с собой в самолёт или арендовать уже в Rocklands. Если своего нет, а арендовать на месте не хочется, напиши мне, и мы решим вопрос.</p></details>
+      <details><summary>Сколько ещё нужно взять с собой денег в поездку?</summary><p>По опыту прошлых лет: билеты от 100 до 120 тысяч рублей, личные расходы от 40 тысяч. Всё зависит от того, куда ты хочешь ездить в дни отдыха, как питаться и сколько подарков привезти родным.</p></details>
+      <details><summary>Дорого ли это?</summary><p>Выезд включает в себя аренду хороших машин и жилья, организацию досуга, помощь в ориентировании на месте, завтраки, страховку и качественный подход к организации, а также полноценную работу тренера. Данная цена считается минимальной по рынку, так как все выезды в ЮАР начинаются от 3000&nbsp;$ без билетов.</p></details>
+      <details><summary>А будут ли выезды для тех, кто не лазает?</summary><p>Да, уже продумываем программу и готовим анонс. Хотим сделать невероятное путешествие с поездкой к пингвинам, экскурсией по винодельням, отдыхом у океана, полётами на вертолёте и грилем по вечерам!</p></details>
     </div>
   </div>
 </section>
@@ -523,7 +506,7 @@
     <div class="footer__mid">
       <div class="footer__cols">
         <div><b>Выезды 2027</b><a href="#trips">Rocklands · 18 июня — 4 июля</a><a href="#trips">Rocklands · 30 июля — 15 августа</a></div>
-        <div><b>Разделы</b><a href="#about">Обо мне</a><a href="#how">Что я беру на себя</a><a href="#days">Как проходят дни</a><a href="#faq">Вопросы</a></div>
+        <div><b>Разделы</b><a href="#about">Обо мне</a><a href="#how">Что я беру на себя</a><a href="#days">Как проходит выезд</a><a href="#faq">Вопросы</a></div>
         <div><b>Связь</b><a href="#apply">Telegram <span class="todo">ссылка</span></a><a href="#apply">Instagram <span class="todo">ссылка</span></a><a href="#apply">Почта <span class="todo">адрес</span></a></div>
       </div>
     </div>
@@ -533,20 +516,33 @@
 </footer>
 
 <!-- ===================== Окно: вопрос ===================== -->
-<dialog class="modal" id="modal-ask" aria-labelledby="ask-title">
+<dialog class="modal modal--ask" id="modal-ask" aria-labelledby="ask-title">
   <form class="modal__box" id="askForm" method="dialog" novalidate>
     <button class="modal__close" type="button" data-close aria-label="Закрыть">×</button>
-    <h2 class="h-m" id="ask-title">Задать вопрос</h2>
-    <p class="muted">Напиши, что хочешь узнать. Я отвечу в Telegram или по телефону.</p>
-    <label class="field" for="q-name">Имя<input id="q-name" name="name" autocomplete="given-name"></label>
-    <label class="field" for="q-contact">Telegram или телефон<input id="q-contact" name="contact" placeholder="@username"></label>
-    <label class="field" for="q-text">Вопрос<textarea id="q-text" name="question" rows="4" placeholder="например, подойдёт ли мне выезд с уровнем 6b"></textarea></label>
+    <div class="ask__head">
+      <img src="assets/img/organizer-1000.webp" alt="" loading="lazy">
+      <div>
+        <h2 class="h-m" id="ask-title">Задать вопрос</h2>
+        <p class="muted">Отвечу лично, Соня</p>
+      </div>
+    </div>
+    <div class="ask__topics" role="group" aria-label="Тема вопроса">
+      <button type="button" data-q="dates" data-text="Помоги выбрать даты: июнь или август?" aria-pressed="false">Даты</button>
+      <button type="button" data-q="level" data-text="Подойдёт ли мне выезд по уровню? Сейчас лазаю " aria-pressed="false">Мой уровень</button>
+      <button type="button" data-q="price" data-text="Сколько стоит выезд и что входит в стоимость?" aria-pressed="false">Стоимость</button>
+      <button type="button" data-q="other" data-text="" aria-pressed="false">Другое</button>
+    </div>
+    <label class="field" for="q-text">Вопрос<textarea id="q-text" name="question" rows="3" placeholder="Напиши, что хочешь узнать"></textarea></label>
+    <div class="ask__row">
+      <label class="field" for="q-name">Имя<input id="q-name" name="name" autocomplete="given-name"></label>
+      <label class="field" for="q-contact">Telegram или телефон<input id="q-contact" name="contact" placeholder="@username"></label>
+    </div>
     <button class="btn" type="submit">Отправить вопрос</button>
     <p class="form__msg" id="askMsg" role="status"></p>
   </form>
 </dialog>
 
 <audio id="heroAudio" src="assets/video/hero-ambient.m4a" preload="none"></audio>
-<script src="js/main.js?v=20261214c"></script>
+<script src="js/main.js?v=20261214p"></script>
 </body>
 </html>
