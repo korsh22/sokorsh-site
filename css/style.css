@@ -549,16 +549,17 @@ body.is-driving .header { transform: translateY(-110%); }
 .footer__cta { display: flex; justify-content: space-between; align-items: end; gap: 28px; flex-wrap: wrap; }
 .footer__say { margin: 0; font-weight: 500; font-size: clamp(32px, 3vw, 44px); line-height: 1.05; letter-spacing: -.04em; }
 .footer__actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.footer__mid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.footer__mid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; margin-top: 32px; }
 .footer__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; font-size: 15px; }
 .footer__cols b { display: block; font-weight: 500; margin-bottom: 12px; color: #fff; }
 .footer__cols a { display: block; text-decoration: none; color: rgba(238, 240, 235, .68); margin-bottom: 8px; }
 .footer__cols a:hover { color: #fff; }
 .footer .todo { color: #ffad8a; }
 .footer { container-type: inline-size; }
-@media (min-width: 900px) {
+@media (min-width: 1080px) {
   .footer > .wrap:first-child { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
-  .footer__cols { grid-template-columns: minmax(max-content, 1.3fr) minmax(0, 1fr) minmax(0, .9fr); }
+  .footer__cols { grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr) max-content; }
+  .footer__mid { margin-top: 0; }
   .footer__cta { flex-direction: column; align-items: flex-start; gap: 22px; }
 }
 .footer__word { margin-top: clamp(24px, 2.4vw, 36px); font-family: var(--logo); font-weight: 800; font-size: 8vw; font-size: 8cqi; line-height: .8; letter-spacing: -.04em; text-align: center; white-space: nowrap; user-select: none; color: #eef0eb; }
@@ -870,8 +871,8 @@ body.is-driving .header { transform: translateY(-110%); }
 /* ===== Кто едет с группой: карточки тренеров ===== */
 .coaches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: clamp(40px, 5vw, 64px); }
 .coach { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(18px, 2vw, 28px); padding: 14px; border-radius: var(--r-lg); background: var(--night); color: var(--cream); }
-.coach__photo { position: relative; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; isolation: isolate; }
-.coach__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.coach__photo { position: relative; min-height: 340px; border-radius: 24px; overflow: hidden; isolation: isolate; }
+.coach__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
 .coach:hover .coach__photo img { transform: scale(1.05); }
 .coach__photo--empty { display: grid; place-items: center; background: radial-gradient(120% 90% at 30% 20%, #f08a4b, var(--sandstone) 45%, #8f2f0b); }
 .coach__photo--empty::after { content: ""; position: absolute; inset: 0; z-index: -1; background: repeating-radial-gradient(circle at 70% 110%, rgba(255, 255, 255, .0) 0 18px, rgba(255, 255, 255, .09) 19px 20px); }
@@ -904,7 +905,7 @@ body.is-driving .header { transform: translateY(-110%); }
 }
 @media (max-width: 640px) {
   .coach { grid-template-columns: minmax(0, 1fr); border-radius: 26px; }
-  .coach__photo { aspect-ratio: 4 / 4.4; }
+  .coach__photo { min-height: 0; aspect-ratio: 4 / 4.4; }
   .coach__body { padding: 4px 6px 8px; }
   .org { border-radius: 22px; }
 }
