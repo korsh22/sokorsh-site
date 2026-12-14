@@ -256,6 +256,8 @@ body.is-driving .header { transform: translateY(-110%); }
 .trip:hover > img { transform: scale(1.04); }
 .trip::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(10,12,10,.25), rgba(10,12,10,0) 30%, rgba(10,12,10,.15) 50%, rgba(10,12,10,.78)); }
 .trip__pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.trip__pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.trip__pill--price { background: #fff; color: var(--ink); box-shadow: none; font-weight: 600; }
 .trip__body { width: 100%; margin-top: auto; }
 .trip__place { font-size: 14px; font-weight: 500; line-height: 1.3; opacity: .9; }
 .trip__dates { margin-top: 8px; font-weight: 500; font-size: clamp(26px, 2.4vw, 38px); line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
@@ -499,7 +501,13 @@ body.is-driving .header { transform: translateY(-110%); }
 .field input::placeholder, .field textarea::placeholder { color: var(--ink-faint); }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); background: var(--paper); }
 .form__msg { margin: 0; min-height: 1.4em; font-size: 15px; }
-.form__legal { margin: 0; font-size: 13px; color: var(--ink-muted); }
+.agree { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 14px; line-height: 1.4; color: var(--ink-muted); cursor: pointer; }
+.agree input { flex: none; appearance: none; -webkit-appearance: none; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; border: 1.5px solid var(--ink-muted); border-radius: 7px; background: var(--paper); cursor: pointer; transition: background .2s, border-color .2s; }
+.agree input::after { content: ""; width: 6px; height: 11px; margin-top: -3px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform .2s; }
+.agree input:checked { background: var(--sandstone); border-color: var(--sandstone); }
+.agree input:checked::after { transform: rotate(45deg) scale(1); }
+.agree input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.agree.is-miss input { border-color: #c62f1d; box-shadow: 0 0 0 3px rgba(198, 47, 29, .18); }
 
 /* ============ Всплывающие окна ============ */
 .modal { position: fixed; inset: 0; margin: auto; width: min(520px, calc(100vw - 32px)); max-width: calc(100vw - 32px); height: fit-content; max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: var(--r-md); background: var(--paper); color: var(--ink); overflow: auto; }

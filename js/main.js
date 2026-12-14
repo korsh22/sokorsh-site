@@ -329,10 +329,19 @@
     d.addEventListener('click', function (e) { if (e.target === d) closeModal(d); });
     $$('[data-close]', d).forEach(function (c) { c.addEventListener('click', function () { closeModal(d); }); });
   });
+  // без галочки согласия форма не отправляется
+  function agreed(f, msg) {
+    var box = f.elements.agree, ok = box.checked;
+    box.parentNode.classList.toggle('is-miss', !ok);
+    if (!ok) { msg.textContent = 'Поставь, пожалуйста, галочку согласия с политикой конфиденциальности.'; box.focus(); }
+    return ok;
+  }
+  $$('.agree input').forEach(function (b) { b.addEventListener('change', function () { if (b.checked) { b.parentNode.classList.remove('is-miss'); $('.form__msg', b.form).textContent = ''; } }); });
   $('#askForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target, msg = $('#askMsg');
     if (!f.elements.contact.value.trim() || !f.elements.question.value.trim()) { msg.textContent = 'Напиши, пожалуйста, контакт и вопрос.'; return; }
+    if (!agreed(f, msg)) return;
     // TODO: отправка вопроса вместе с заявками (Telegram-бот)
     msg.textContent = 'Форма пока в тестовом режиме: вопрос никуда не отправился.';
   });
@@ -347,6 +356,7 @@
     e.preventDefault();
     var f = e.target, msg = $('#formMsg');
     if (!f.elements.name.value.trim() || !f.elements.contact.value.trim()) { msg.textContent = 'Напиши, пожалуйста, имя и Telegram или телефон.'; return; }
+    if (!agreed(f, msg)) return;
     // TODO: подключить отправку заявки (Telegram-бот), когда будет готов хостинг
     msg.textContent = 'Форма пока в тестовом режиме: заявка никуда не отправилась.';
   });
