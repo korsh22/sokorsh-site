@@ -986,6 +986,7 @@ body.is-driving .header { transform: translateY(-110%); }
 .rd__tag { font-size: 12px; font-weight: 600; color: var(--sandstone-deep); }
 .rd h3 { margin: 4px 0 4px; font-weight: 500; font-size: 18px; letter-spacing: -.02em; }
 .rd p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-muted); }
+.rd__price { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(193, 98, 52, .12); color: var(--sandstone-deep); font-size: 13px; font-weight: 600; }
 .dy__panel.is-active .rd { animation: dy-in .6s var(--ease) both; }
 .dy__panel.is-active .rd:nth-child(2) { animation-delay: .07s; } .dy__panel.is-active .rd:nth-child(3) { animation-delay: .14s; } .dy__panel.is-active .rd:nth-child(4) { animation-delay: .21s; }
 
@@ -1012,6 +1013,7 @@ body.is-driving .header { transform: translateY(-110%); }
 .cost__main { display: flex; flex-direction: column; align-items: flex-start; background: var(--night); color: var(--cream); }
 .cost__for { font-size: 15px; opacity: .8; }
 .cost__sum { margin-top: 10px; font-family: var(--display); font-size: clamp(52px, 5.4vw, 84px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+.cost__day { display: block; margin-top: 8px; font-size: 14px; opacity: .65; }
 .cost__pay { width: 100%; margin: 28px 0; border-top: 1px solid rgba(247, 239, 220, .2); font-size: 15px; }
 .cost__pay div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(247, 239, 220, .2); }
 .cost__pay dt { opacity: .75; }
@@ -1240,3 +1242,8 @@ p, li, blockquote { text-wrap: pretty; }
   .modal--ask .field input, .modal--ask .field select, .modal--ask .field textarea { padding: 10px 14px; }
   .modal--ask .field textarea { min-height: 72px; }
 }
+
+/* слайдер «Ради чего всё это»: своё фото для отдельного слайда плавно проявляется поверх общего */
+.why-slider__pic { opacity: 0; transition: opacity .9s var(--ease); }
+.why-slider__pic.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .why-slider__pic { transition: none; } }

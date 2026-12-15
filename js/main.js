@@ -316,6 +316,8 @@
         t.classList.remove('is-active'); t.setAttribute('aria-selected', k === i ? 'true' : 'false');
       });
       if (tabs[i]) tabs[i].classList.add('is-active');
+      // у слайда может быть своё фото (data-slide), остальные показывают общее
+      $$('.why-slider__pic', root).forEach(function (p) { p.classList.toggle('is-on', Number(p.dataset.slide) === i); });
       schedule();
     }
     function schedule() {
@@ -353,8 +355,9 @@
     d.addEventListener('click', function (e) { if (e.target === d) closeModal(d); });
     $$('[data-close]', d).forEach(function (c) { c.addEventListener('click', function () { closeModal(d); }); });
   });
-  // Заявки и вопросы уходят в Telegram через Google Apps Script. Здесь только его адрес: ключ бота хранится в самом скрипте.
-  var LEADS_URL = '';
+  // Заявки и вопросы уходят в Telegram через send.php на хостинге. Ключа бота в коде сайта нет: он лежит на хостинге вне папки сайта.
+  // На других адресах (GitHub, компьютер) формы в тестовом режиме.
+  var LEADS_URL = /(^|\.)sokorsh\.com$/.test(location.hostname) ? '/send.php' : '';
   function sendForm(f, msg, data, done) {
     if (!LEADS_URL) { msg.textContent = 'Форма пока в тестовом режиме: сообщение никуда не отправилось.'; return; }
     var btn = $('button[type="submit"]', f);
