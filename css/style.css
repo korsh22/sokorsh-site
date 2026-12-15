@@ -1248,18 +1248,16 @@ p, li, blockquote { text-wrap: pretty; }
 .why-slider__pic.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .why-slider__pic { transition: none; } }
 
-/* Жильё: сетка фото дома */
-.hm { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
-.hm__pic { margin: 0; aspect-ratio: 1; overflow: hidden; border-radius: 20px; background: var(--paper); }
+/* Жильё: компактная лента фото */
+.hm { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 32px; }
+.hm__pic { margin: 0; aspect-ratio: 1; overflow: hidden; border-radius: 16px; background: var(--paper); }
 .hm__pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
-.hm__pic:hover img { transform: scale(1.04); }
-.hm__pic--big { grid-column: span 2; grid-row: span 2; }
-.hm__pic--wide { grid-column: span 2; aspect-ratio: 2 / 1; }
-.hm__pic--wide img { object-position: 50% 62%; }
-.hm__note { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 20px; border-radius: 20px; background: var(--paper); font-size: 15px; line-height: 1.45; }
-.hm__note p { margin: 0; }
+.hm__pic:hover img { transform: scale(1.05); }
 @media (max-width: 900px) {
-  .hm { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 28px; }
-  .hm__pic, .hm__note { border-radius: 16px; }
-  .hm__note { padding: 12px; font-size: 12.5px; line-height: 1.4; gap: 6px; }
+  .hm { display: flex; gap: 8px; margin: 24px calc(var(--gutter) * -1) 0; padding: 0 var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .hm::-webkit-scrollbar { display: none; }
+  .hm__pic { flex: 0 0 38%; scroll-snap-align: start; border-radius: 14px; }
 }
+
+/* Достижения тренера под именем */
+.coach__titles { margin: -4px 0 12px; font-size: 14px; font-weight: 600; line-height: 1.4; color: #f3a06d; }
